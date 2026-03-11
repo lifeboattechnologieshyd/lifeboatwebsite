@@ -509,7 +509,7 @@ SRU represents the modern lifestyle where fashion and beauty complement each oth
                 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&h=600&fit=crop',
                 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&h=600&fit=crop'
             ],
-            liveLink: '#',
+            liveLink: 'https://thesru.com/',
             githubLink: '',
             metrics: {
                 downloads: '100K+',
@@ -965,7 +965,7 @@ From home décor to fashion accessories, personal care to gifts – Sapphire Hou
                 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=600&fit=crop',
                 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop'
             ],
-            liveLink: '#',
+            liveLink: 'https://thesapphirehouse.in/',
             githubLink: '',
             metrics: {
                 products: '5K+',
@@ -1010,6 +1010,146 @@ From home décor to fashion accessories, personal care to gifts – Sapphire Hou
                 'Curated quality products',
                 'Seamless shopping journey',
                 'Personalized recommendations'
+            ]
+        },
+
+        // 🆕 NEW PROJECT: GPW Alumni
+        'gpw-alumni': {
+            title: 'GPW Alumni',
+            subtitle: 'Alumni Network Portal',
+            category: 'web',
+            tagline: 'Connecting Past, Present, and Future',
+            description: 'The official alumni networking portal for Government Polytechnic for Women, fostering connections and professional growth.',
+            longDescription: `The GPW Alumni portal is an exclusive platform designed to connect the graduates of Government Polytechnic for Women. The website serves as a central hub for networking, mentorship, and community building among alumni.
+
+The platform offers features such as:
+• **Alumni Directory**: Easily find and connect with batchmates and seniors.
+• **Events & Reunions**: Stay updated on upcoming events and past gatherings.
+• **News & Announcements**: Get the latest updates from the institution.
+• **Career Opportunities**: Share and discover job postings and mentorship opportunities.
+• **Photo Gallery**: Relive memories through the community gallery.
+
+This portal strengthens the enduring bond between the institution and its accomplished graduates.`,
+            features: [
+                'Alumni Directory',
+                'Event Registration & Management',
+                'News & Updates Section',
+                'Job & Opportunity Board',
+                'Photo Gallery',
+                'Secure Member Login',
+                'Donation Portal',
+                'Mentorship Program'
+            ],
+            technologies: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
+            gradient: 'from-blue-600 to-indigo-800',
+            images: [
+                '/assets/GPT.jpeg',
+                'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop'
+            ],
+            liveLink: 'https://gpwalumni.org/',
+            githubLink: '',
+            metrics: {
+                alumni: '5K+',
+                events: '20+',
+                mentorships: '100+',
+                donations: '₹10L+'
+            },
+            timeline: '3 Months',
+            team: '4 Members',
+            client: 'GPW Alumni Association',
+            year: '2024',
+            challenges: [
+                'Building a secure and verifiable alumni database',
+                'Designing an intuitive interface for users of all ages',
+                'Implementing a seamless event registration process'
+            ],
+            solutions: [
+                'Created a multi-step verification process for alumni registration',
+                'Designed a clean, accessible UI with clear navigation',
+                'Integrated a robust event management and payment system'
+            ],
+            testimonial: {
+                text: "The new alumni portal has completely transformed how we connect. It is so much easier to find friends and mentor juniors now!",
+                author: "Anjali Rao",
+                role: "Class of 2018"
+            },
+            results: [
+                { label: 'Registrations', value: '+200%', description: 'Increase in registered alumni' },
+                { label: 'Engagement', value: '45%', description: 'Active monthly users' },
+                { label: 'Event Turnout', value: '+30%', description: 'Higher attendance at reunions' }
+            ],
+            keyHighlights: [
+                'Vibrant Alumni Directory',
+                'Seamless Event Management',
+                'Continuous Networking',
+                'Secure & Reliable'
+            ]
+        },
+
+        'oasis-public-school': {
+            title: 'Oasis Public School',
+            subtitle: 'Dream Destination',
+            category: 'web',
+            tagline: 'Experience modern learning with expert faculty and world-class infrastructure',
+            description: 'Oasis Public School (CBSE - Nursery to X) is a premier educational institution in Warangal, dedicated to academic excellence and holistic student development.',
+            longDescription: `Oasis Public School (CBSE - Nursery to X) is a premier educational institution in Warangal, dedicated to academic excellence and holistic student development. 
+
+Experience modern learning with expert faculty and world-class infrastructure at Oasis Public School, Warangal.`,
+            features: [
+                'Expert Faculty',
+                'World-Class Infrastructure',
+                'CBSE Curriculum',
+                'Nursery to X Grades',
+                'Modern Learning Environment',
+                'Holistic Student Development'
+            ],
+            technologies: ['React', 'Web Development', 'Education', 'School'],
+            gradient: 'from-[#32a162] to-[#3234a2]',
+            images: [
+                '/assets/logo.jpg',
+                'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
+            ],
+            liveLink: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            githubLink: '',
+            websiteLink: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            metrics: {
+                students: '1K+',
+                infrastructure: 'Excellent',
+                education: 'CBSE'
+            },
+            timeline: '2 Months',
+            team: '4 Members',
+            client: 'Oasis Public School',
+            year: '2024',
+            challenges: [
+                'Modernizing the online presence of the school.',
+                'Highlighting world-class infrastructure digitally.',
+                'Providing easy access to admission details.'
+            ],
+            solutions: [
+                'Developed a responsive React web application.',
+                'Integrated high-quality images and clear information layout.',
+                'Optimized the site for speed and SEO.'
+            ],
+            testimonial: {
+                text: "The new website beautifully showcases our facilities and curriculum, making it easier for parents to learn about our school.",
+                author: "Principal",
+                role: "Oasis Public School"
+            },
+            results: [
+                { label: 'Increased Inquiries', value: '40%', description: 'More admission inquiries' },
+                { label: 'Better Engagement', value: '60%', description: 'Longer time spent on site' },
+                { label: 'SEO Ranking', value: 'Top 5', description: 'Local school searches' }
+            ],
+            keyHighlights: [
+                'Premier educational institution',
+                'Modern learning environment',
+                'Expert faculty and infrastructure'
             ]
         }
     }

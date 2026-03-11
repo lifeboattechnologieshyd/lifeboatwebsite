@@ -67,7 +67,7 @@ const Team = () => {
             expertise: ['Python', 'Django', 'AWS', 'System Disign'],
             gradient: 'from-[#3234a2] to-[#32a162]',
             social: {
-                linkedin: '#',
+                linkedin: 'https://www.linkedin.com/in/karthiknarayan07',
                 email: 'karthik@lifeboat.co.in'
             },
             stats: {

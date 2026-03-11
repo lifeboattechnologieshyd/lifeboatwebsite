@@ -103,7 +103,7 @@ const AllProjects = () => {
             image: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=800&h=600&fit=crop&q=80',
             tags: ['Angular', 'Node.js', 'MongoDB', 'ML Kit', 'IoT'],
             gradient: 'from-[#3234a2] to-[#32a162]',
-            link: '#',
+            link: 'https://thesru.com/',
             github: '#',
             metrics: {
                 'downloads': '100K+',
@@ -232,6 +232,66 @@ const AllProjects = () => {
             },
             year: '2024',
             client: 'ShopEase Inc',
+            featured: true
+        },
+        {
+            id: 'sapphire-house',
+            title: 'Sapphire House: Premium E-Commerce',
+            category: 'web',
+            description: 'A sophisticated e-commerce platform offering premium lifestyle products with elegant design.',
+            fullDescription: 'A sophisticated e-commerce platform offering premium lifestyle products with elegant design, seamless shopping experience, secure payment integration, and personalized customer recommendations.',
+            image: '/assets/SAPPHIRE.jpg',
+            tags: ['E-Commerce', 'React', 'python', 'Payment Gateway'],
+            gradient: 'from-blue-500 to-purple-600',
+            link: 'https://thesapphirehouse.in/',
+            github: '#',
+            metrics: {
+                'products': '5K+',
+                'customers': '20K+',
+                'rating': '4.8/5'
+            },
+            year: '2024',
+            client: 'Sapphire House Pvt Ltd',
+            featured: true
+        },
+        {
+            id: 'gpw-alumni',
+            title: 'GPW Alumni: Alumni Network Portal',
+            category: 'web',
+            description: 'The official alumni networking portal for Government Polytechnic for Women.',
+            fullDescription: 'The official alumni networking portal for Government Polytechnic for Women, fostering connections, mentorship, and professional growth among graduates.',
+            image: '/assets/GPT.jpeg',
+            tags: ['React', 'NodeJS', 'MongoDB', 'Tailwind'],
+            gradient: 'from-blue-600 to-indigo-800',
+            link: 'https://gpwalumni.org/',
+            github: '#',
+            metrics: {
+                'alumni': '5K+',
+                'events': '20+',
+                'donations': '10L+'
+            },
+            year: '2024',
+            client: 'GPW Alumni Association',
+            featured: false
+        },
+        {
+            id: 'oasis-public-school',
+            title: 'Oasis Public School',
+            category: 'web',
+            description: 'A premier educational institution in Warangal, dedicated to academic excellence and holistic student development.',
+            fullDescription: 'Experience modern learning with expert faculty and world-class infrastructure at Oasis Public School, Warangal. A premier educational institution dedicated to academic excellence and holistic student development.',
+            image: '/assets/logo.jpg',
+            tags: ['React', 'Web Development', 'Education', 'School'],
+            gradient: 'from-[#32a162] to-[#3234a2]',
+            link: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            github: '#',
+            metrics: {
+                'students': '1K+',
+                'infrastructure': 'Excellent',
+                'education': 'CBSE'
+            },
+            year: '2024',
+            client: 'Oasis Public School',
             featured: true
         }
     ]

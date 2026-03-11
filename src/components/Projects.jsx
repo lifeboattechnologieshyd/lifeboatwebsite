@@ -51,7 +51,7 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
             image: '/assets/FF logo.jpeg',
             tags: ['Kotlin', 'Swift', 'Python', 'Django', 'Redis'],
             gradient: 'from-[#32a162] to-teal-500',
-            link: '#',
+            link: 'https://www.familifirst.com/',
             github: '',
             metrics: {
                 'families': '50K+',
@@ -99,7 +99,7 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
             image: '/assets/SRU.jpeg',
             tags: ['Python', 'Django', 'React', 'iOS', 'Android'],
             gradient: 'from-[#3234a2] to-[#32a162]',
-            link: '#',
+            link: 'https://thesru.com/',
             github: '',
             metrics: {
                 'downloads': '100K+',
@@ -180,12 +180,44 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
             image: '/assets/SAPPHIRE.jpg',
             tags: ['E-Commerce', 'React', 'python', 'Payment Gateway'],
             gradient: 'from-blue-500 to-purple-600',
-            link: '#',
+            link: 'https://thesapphirehouse.in/',
             github: '',
             metrics: {
                 'products': '5K+',
                 'customers': '20K+',
                 'rating': '4.8/5'
+            }
+        },
+        {
+            id: 'gpw-alumni',
+            title: 'GPW Alumni: Alumni Network Portal',
+            category: 'web',
+            description: 'The official alumni networking portal for Government Polytechnic for Women, fostering connections, mentorship, and professional growth among graduates.',
+            image: '/assets/GPT.jpeg',
+            tags: ['React', 'NodeJS', 'MongoDB', 'Tailwind'],
+            gradient: 'from-blue-600 to-indigo-800',
+            link: 'https://gpwalumni.org/',
+            github: '',
+            metrics: {
+                'alumni': '5K+',
+                'events': '20+',
+                'donations': '₹10L+'
+            }
+        },
+        {
+            id: 'oasis-public-school',
+            title: 'Oasis Public School: Modern Learning',
+            category: 'web',
+            description: 'Experience modern learning with expert faculty and world-class infrastructure at Oasis Public School, Warangal, dedicated to academic excellence.',
+            image: '/assets/logo.jpg',
+            tags: ['React', 'Tailwind', 'Education', 'School'],
+            gradient: 'from-[#3234a2] to-[#32a162]',
+            link: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            github: '',
+            metrics: {
+                'students': '1K+',
+                'faculty': 'Expert',
+                'education': 'CBSE'
             }
         }
     ]
@@ -358,11 +390,10 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
 
                                         {/* Category Badge */}
                                         <div className="absolute top-4 right-4">
-                                            <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm capitalize ${
-                                                project.isYouTube 
-                                                    ? 'bg-red-500/90 text-white' 
+                                            <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm capitalize ${project.isYouTube
+                                                    ? 'bg-red-500/90 text-white'
                                                     : 'bg-white/90 text-gray-900'
-                                            }`}>
+                                                }`}>
                                                 {project.isYouTube ? '▶ YouTube' : project.category}
                                             </span>
                                         </div>
