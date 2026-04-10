@@ -277,6 +277,7 @@ const Team = () => {
                                     <motion.img
                                         src={member.image}
                                         alt={member.name}
+                                        loading="lazy"
                                         className="w-full h-80 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700"
                                         animate={{
                                             scale: hoveredMember === index ? 1.1 : 1,

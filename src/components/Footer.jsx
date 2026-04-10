@@ -80,7 +80,7 @@ const Footer = () => {
                     {/* Logo & Description */}
                     <div className="lg:col-span-1">
                         <Link to="/" className="flex items-center space-x-3 mb-6">
-                            <img src="/assets/LOGO  LIFE11.png" alt="Lifeboat" className="w-25 h-24 object-contain" />
+                            <img src="/assets/LOGO  LIFE11.png" alt="Lifeboat" loading="lazy" className="w-25 h-24 object-contain" />
                         </Link>
                         <p className="text-gray-400 mb-6">
                             Building the future, one line of code at a time. Transform your ideas into innovative digital solutions.

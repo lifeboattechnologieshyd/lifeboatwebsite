@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import AOS from 'aos'
@@ -8,19 +8,25 @@ import 'aos/dist/aos.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 
-// Pages
-import HomePage from './pages/HomePage'
-import ServicesPage from './pages/ServicesPage'
-import AboutPage from './pages/AboutPage'
-import ProjectsPage from './pages/ProjectsPage'
-import TeamPage from './pages/TeamPage'
-import TestimonialsPage from './pages/TestimonialsPage'
-import ContactPage from './pages/ContactPage'
-import CareersPage from './pages/CareersPage'
-import OurStoryPage from './pages/OurStoryPage'
-import AllProjects from './pages/AllProjects'
-import ProjectDetailPage from './pages/ProjectDetailPage'
-import ServiceDetailPage from './pages/ServiceDetailPage'
+// Pages (Lazy Loaded)
+const HomePage = lazy(() => import('./pages/HomePage'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
+const TeamPage = lazy(() => import('./pages/TeamPage'))
+const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const CareersPage = lazy(() => import('./pages/CareersPage'))
+const OurStoryPage = lazy(() => import('./pages/OurStoryPage'))
+const AllProjects = lazy(() => import('./pages/AllProjects'))
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'))
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-white/50 backdrop-blur-sm fixed inset-0 z-[100]">
+    <div className="w-16 h-16 border-4 border-[#32a162] border-t-transparent rounded-full animate-spin"></div>
+  </div>
+)
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false)
@@ -122,21 +128,23 @@ function App() {
       <div className="relative min-h-screen bg-white">
         <Navbar />
 
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/testimonials" element={<TestimonialsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/careers" element={<CareersPage />} />
-          <Route path="/our-story" element={<OurStoryPage />} />
-          <Route path="/projects" element={<AllProjects />} />
-          <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
-          {/* <Route path="/services" element={<AllServices />} /> */}
-          <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/team" element={<TeamPage />} />
+            <Route path="/testimonials" element={<TestimonialsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/our-story" element={<OurStoryPage />} />
+            <Route path="/projects" element={<AllProjects />} />
+            <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+            {/* <Route path="/services" element={<AllServices />} /> */}
+            <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
+          </Routes>
+        </Suspense>
 
         <Footer />
         <ScrollToTop />

@@ -342,6 +342,7 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
                                         <motion.img
                                             src={project.image}
                                             alt={project.title}
+                                            loading="lazy"
                                             className="w-full h-full object-cover"
                                             animate={{
                                                 scale: hoveredIndex === index ? 1.1 : 1,

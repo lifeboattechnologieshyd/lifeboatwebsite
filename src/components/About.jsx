@@ -158,6 +158,7 @@ const About = () => {
                                 <img
                                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=800&fit=crop&q=80"
                                     alt="Team Collaboration"
+                                    loading="lazy"
                                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-br from-[#3234a2]/40 to-[#32a162]/40 group-hover:from-[#3234a2]/60 group-hover:to-[#32a162]/60 transition-all duration-500" />
