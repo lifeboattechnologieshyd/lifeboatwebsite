@@ -127,10 +127,10 @@ The platform centralizes attendance, homework, fee management, announcements, ac
 SchoolFirst enhances school efficiency, boosts parent engagement, and brings transparency to the entire educational workflow. Whether it's tracking a child's attendance, submitting homework, paying fees online, or receiving important announcements – everything is just a tap away.
 
 The platform supports multiple user roles with dedicated dashboards:
-• **Schools/Admin**: Complete school management, analytics, and reporting
-• **Teachers**: Attendance marking, homework assignment, grade management
-• **Parents**: Real-time updates on child's progress, fee payments, communication
-• **Students**: Homework tracking, study materials, academic progress`,
+• Schools/Admin: Complete school management, analytics, and reporting
+• Teachers: Attendance marking, homework assignment, grade management
+• Parents: Real-time updates on child's progress, fee payments, communication
+• Students: Homework tracking, study materials, academic progress`,
             features: [
                 'Centralized Attendance Management',
                 'Digital Homework Submission & Tracking',
@@ -305,11 +305,11 @@ All communications are end-to-end encrypted, ensuring that family moments stay w
 The app offers a seamless shopping experience with curated collections, detailed product visuals, secure checkout, and personalized recommendations. Ishu's Store empowers the brand to reach customers globally while staying true to its identity of style, comfort, and modesty.
 
 Key aspects of the platform:
-• **Curated Collections**: Carefully selected hijabs, abayas, and modest wear
-• **Detailed Visuals**: High-quality product images from multiple angles
-• **Secure Checkout**: Multiple payment options with complete security
-• **Personalized Experience**: AI-powered recommendations based on preferences
-• **Global Reach**: Shipping to customers worldwide
+• Curated Collections: Carefully selected hijabs, abayas, and modest wear
+• Detailed Visuals: High-quality product images from multiple angles
+• Secure Checkout: Multiple payment options with complete security
+• Personalized Experience: AI-powered recommendations based on preferences
+• Global Reach: Shipping to customers worldwide
 
 The platform celebrates modest fashion while embracing modern e-commerce capabilities, helping the brand connect with its audience authentically.`,
             features: [
@@ -393,10 +393,10 @@ The platform celebrates modest fashion while embracing modern e-commerce capabil
 With features like smart size guides, fast checkout, and curated collections, Ishaa Trends delivers a delightful shopping experience for modern families.
 
 Understanding that kids grow quickly, we've built features that help parents:
-• **Smart Size Guides**: Recommendations based on age and measurements
-• **Curated Collections**: Age-appropriate, trendy clothing options
-• **Fast Checkout**: Quick and hassle-free purchasing
-• **Playful UI**: Fun, colorful interface that reflects kids' fashion
+• Smart Size Guides: Recommendations based on age and measurements
+• Curated Collections: Age-appropriate, trendy clothing options
+• Fast Checkout: Quick and hassle-free purchasing
+• Playful UI: Fun, colorful interface that reflects kids' fashion
 
 The platform makes kids' clothing shopping enjoyable, efficient, and affordable for busy parents.`,
             features: [
@@ -479,10 +479,10 @@ The platform makes kids' clothing shopping enjoyable, efficient, and affordable 
 SRU brings together style and self-care in one unified digital storefront, helping customers discover everything they need to look and feel their best.
 
 The platform serves as a one-stop destination for:
-• **Fashion Apparel**: Trend-driven clothing collections for every occasion
-• **Premium Cosmetics**: High-quality beauty and skincare products
-• **Personalized Experience**: AI-powered recommendations based on preferences
-• **Seamless Shopping**: Intuitive interface with secure checkout
+• Fashion Apparel: Trend-driven clothing collections for every occasion
+• Premium Cosmetics: High-quality beauty and skincare products
+• Personalized Experience: AI-powered recommendations based on preferences
+• Seamless Shopping: Intuitive interface with secure checkout
 
 SRU represents the modern lifestyle where fashion and beauty complement each other.`,
             features: [
@@ -565,11 +565,11 @@ SRU represents the modern lifestyle where fashion and beauty complement each oth
 Built with a clean magazine-style layout, the platform ensures that users get a seamless reading experience across all devices. From breaking news to in-depth features, creative fiction to lifestyle tips – IQRAR TIMES covers it all.
 
 Key aspects of the platform:
-• **Diverse Content Categories**: News, Lifestyle, Entertainment, Stories, and more
-• **Magazine-Style Layout**: Clean, professional design for easy reading
-• **Regular Updates**: Fresh content published daily
-• **Mobile-Responsive**: Perfect reading experience on any device
-• **SEO Optimized**: Content reaches the right audience through search engines
+• Diverse Content Categories: News, Lifestyle, Entertainment, Stories, and more
+• Magazine-Style Layout: Clean, professional design for easy reading
+• Regular Updates: Fresh content published daily
+• Mobile-Responsive: Perfect reading experience on any device
+• SEO Optimized: Content reaches the right audience through search engines
 
 The platform serves as a one-stop destination for readers who want quality content that informs, entertains, and inspires.`,
             features: [
@@ -655,11 +655,11 @@ The platform serves as a one-stop destination for readers who want quality conte
             longDescription: `Anand Ads is a leading digital advertising and marketing agency that we partnered with to build their online presence. The website showcases their comprehensive advertising solutions, creative campaigns, media buying services, and impressive client success stories.
 
 The platform serves as a powerful business tool that:
-• **Showcases Services**: Complete range of advertising and marketing solutions
-• **Displays Portfolio**: Creative campaigns and successful case studies
-• **Generates Leads**: Optimized contact forms and CTAs
-• **Builds Trust**: Client testimonials and industry credentials
-• **Drives Engagement**: Modern design that reflects creativity and professionalism
+• Showcases Services: Complete range of advertising and marketing solutions
+• Displays Portfolio: Creative campaigns and successful case studies
+• Generates Leads: Optimized contact forms and CTAs
+• Builds Trust: Client testimonials and industry credentials
+• Drives Engagement: Modern design that reflects creativity and professionalism
 
 The website is designed to position Anand Ads as a trusted partner for businesses looking to elevate their brand through strategic advertising. With a focus on conversion optimization, the site effectively turns visitors into potential clients.
 
@@ -747,11 +747,11 @@ From traditional media to digital campaigns, social media marketing to brand str
             longDescription: `Paranpara Education Policy Private Limited is on a mission to transform education in India through policy advocacy, innovative programs, and comprehensive educational services. We developed their digital platform to support this vision.
 
 The platform serves multiple purposes:
-• **Policy Information**: Resources on education policies and their implementation
-• **Educational Services**: Programs and services for institutions and students
-• **Research & Insights**: Studies and reports on Indian education
-• **Community Building**: Connecting educators, institutions, and policymakers
-• **Resource Library**: Educational materials and guides
+• Policy Information: Resources on education policies and their implementation
+• Educational Services: Programs and services for institutions and students
+• Research & Insights: Studies and reports on Indian education
+• Community Building: Connecting educators, institutions, and policymakers
+• Resource Library: Educational materials and guides
 
 Paranpara works with schools, colleges, and educational institutions across India to implement effective educational strategies aligned with national education policies like NEP 2020.
 
@@ -839,11 +839,11 @@ The website positions Paranpara as a thought leader in Indian education policy w
             longDescription: `TinyTales is our in-house YouTube channel created with a mission to provide quality, educational, and entertaining content for children. In a world of endless digital content, TinyTales stands out by combining entertainment with learning.
 
 Our content includes:
-• **Animated Stories**: Engaging tales with moral lessons and cultural values
-• **Nursery Rhymes**: Classic and original rhymes with colorful animations
-• **Moral Stories**: Age-appropriate stories that teach important life lessons
-• **Educational Content**: Learning videos covering alphabets, numbers, colors, and more
-• **Creative Learning**: DIY activities, art projects, and interactive content
+• Animated Stories: Engaging tales with moral lessons and cultural values
+• Nursery Rhymes: Classic and original rhymes with colorful animations
+• Moral Stories: Age-appropriate stories that teach important life lessons
+• Educational Content: Learning videos covering alphabets, numbers, colors, and more
+• Creative Learning: DIY activities, art projects, and interactive content
 
 Every video is carefully crafted to ensure it's age-appropriate, educational, and genuinely entertaining. We work with child development experts to ensure our content supports cognitive and emotional development.
 
@@ -932,11 +932,11 @@ TinyTales aims to be a trusted companion for parents who want their children to 
             longDescription: `Sapphire House is a premium e-commerce platform we developed to offer discerning customers access to high-quality lifestyle products. The platform combines elegant design with powerful e-commerce functionality.
 
 The platform features:
-• **Curated Collections**: Hand-picked premium products across categories
-• **Elegant Design**: Sophisticated UI that reflects the premium brand
-• **Seamless Shopping**: Intuitive navigation and frictionless checkout
-• **Personalization**: AI-powered recommendations based on preferences
-• **Secure Payments**: Multiple payment options with enterprise-grade security
+• Curated Collections: Hand-picked premium products across categories
+• Elegant Design: Sophisticated UI that reflects the premium brand
+• Seamless Shopping: Intuitive navigation and frictionless checkout
+• Personalization: AI-powered recommendations based on preferences
+• Secure Payments: Multiple payment options with enterprise-grade security
 
 Sapphire House caters to customers who value quality over quantity. Every product on the platform is carefully selected to meet high standards of craftsmanship and design.
 
@@ -1023,11 +1023,11 @@ From home décor to fashion accessories, personal care to gifts – Sapphire Hou
             longDescription: `The GPW Alumni portal is an exclusive platform designed to connect the graduates of Government Polytechnic for Women. The website serves as a central hub for networking, mentorship, and community building among alumni.
 
 The platform offers features such as:
-• **Alumni Directory**: Easily find and connect with batchmates and seniors.
-• **Events & Reunions**: Stay updated on upcoming events and past gatherings.
-• **News & Announcements**: Get the latest updates from the institution.
-• **Career Opportunities**: Share and discover job postings and mentorship opportunities.
-• **Photo Gallery**: Relive memories through the community gallery.
+• Alumni Directory: Easily find and connect with batchmates and seniors.
+• Events & Reunions: Stay updated on upcoming events and past gatherings.
+• News & Announcements: Get the latest updates from the institution.
+• Career Opportunities: Share and discover job postings and mentorship opportunities.
+• Photo Gallery: Relive memories through the community gallery.
 
 This portal strengthens the enduring bond between the institution and its accomplished graduates.`,
             features: [
@@ -1150,6 +1150,85 @@ Experience modern learning with expert faculty and world-class infrastructure at
                 'Premier educational institution',
                 'Modern learning environment',
                 'Expert faculty and infrastructure'
+            ]
+        },
+
+        'orukal': {
+            title: 'Orukal',
+            subtitle: 'Connect & Earn in One Place',
+            category: 'web',
+            tagline: 'Everything starts here - Connect & Earn in One Place',
+            description: 'A next-generation social ecosystem bridging global communication, localized economic opportunities, and expert mentorship.',
+            longDescription: `Orukal is a next-generation social ecosystem designed to bridge the gap between global communication, localized economic opportunities, and expert mentorship. Developed for Varadhi Technologies Private Limited, the platform empowers users by providing a unified space for social interaction and financial growth.
+
+The platform provides a centralized hub for managing various aspects of gig work and professional services:
+• Global Calling: HD-quality voice and video calls to over 200 countries with a unique real-time per-second billing system using "Orukal Credits".
+• Orukal Gigs: A localized marketplace for tasks like Technical Repairs, Tutoring, and Creative Services with AI-powered smart matching and instant payouts.
+• Expert Mentors: Connects users with vetted specialists for HD video consultations using a flexible per-minute billing model.
+• Social Community: A safe, high-engagement hub for community interaction with a dynamic feed.
+• Educational Quiz: A gamified learning platform with live leaderboards and multiplayer duels to earn Orukal Credits and NFT badges.
+
+Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you are a global communicator, a freelancer seeking gigs, or a learner looking for mentorship, the platform delivers a secure and transparent experience.`,
+            features: [
+                'HD Global Voice & Video Calling',
+                'Real-time Per-Second Billing',
+                'AI-Powered Gig Matching',
+                'Instant Payouts & Secure Trust Hub',
+                'Per-Minute Expert Consultations',
+                'End-to-End Encryption',
+                'Gamified Educational Quizzes',
+                'NFT Badges & Orukal Credits',
+                'Dynamic Social Community Feed',
+                'Cross-Device Synchronization'
+            ],
+            technologies: ['React', 'Python', 'Django', 'Tailwind CSS', 'WebRTC', 'Payment Gateway'],
+            gradient: 'from-[#3234a2] to-[#32a162]',
+            images: [
+                '/assets/orukal.jpg',
+                'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&h=600&fit=crop'
+            ],
+            liveLink: 'https://orukal.com/',
+            githubLink: '',
+            websiteLink: 'https://orukal.com/',
+            metrics: {
+                users: '50K+',
+                gigs: '10K+',
+                experts: '2K+',
+                countries: '200+'
+            },
+            timeline: '8 Months',
+            team: '6 Members',
+            client: 'Varadhi Technologies',
+            year: '2024',
+            challenges: [
+                'Implementing real-time per-second and per-minute billing',
+                'Ensuring HD voice/video quality across 200+ countries',
+                'Building an AI smart matching algorithm for gigs',
+                'Securing transactions and data with end-to-end encryption'
+            ],
+            solutions: [
+                'Developed a custom WebRTC solution for low-latency global calling',
+                'Integrated a highly secure wallet system for instant payouts',
+                'Designed AI algorithms matching tasks based on skills, location, and ratings',
+                'Implemented end-to-end encryption for all communications and transactions'
+            ],
+            testimonial: {
+                text: "Orukal is exactly what we needed. It seamlessly combines communication, learning, and earning into one beautiful ecosystem.",
+                author: "Product Team",
+                role: "Varadhi Technologies"
+            },
+            results: [
+                { label: 'Global Reach', value: '200+', description: 'Countries supported' },
+                { label: 'Gig Completion', value: '92%', description: 'Successful job matches' },
+                { label: 'Call Quality', value: 'HD', description: 'Crystal clear voice & video' }
+            ],
+            keyHighlights: [
+                'Social Ecosystem',
+                'Global HD Calling',
+                'Micro-Job Marketplace',
+                'Expert Mentorship'
             ]
         }
     }

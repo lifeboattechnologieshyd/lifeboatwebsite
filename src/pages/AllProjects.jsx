@@ -293,6 +293,26 @@ const AllProjects = () => {
             year: '2024',
             client: 'Oasis Public School',
             featured: true
+        },
+        {
+            id: 'orukal',
+            title: 'Orukal: Connect & Earn',
+            category: 'web',
+            description: 'A next-generation social ecosystem bridging global communication, localized economic opportunities, and expert mentorship.',
+            fullDescription: 'Orukal is a next-generation social ecosystem bridging the gap between global HD communication, localized gig opportunities, and expert mentorship. Features include real-time per-second billing, AI smart matching, and a secure trust hub.',
+            image: '/assets/orukal.jpg',
+            tags: ['React', 'Python', 'Django', 'Tailwindcss', 'WebRTC'],
+            gradient: 'from-[#3234a2] to-[#32a162]',
+            link: 'https://orukal.com/',
+            github: '#',
+            metrics: {
+                'users': '50K+',
+                'gigs': '10K+',
+                'experts': '2K+'
+            },
+            year: '2024',
+            client: 'Varadhi Technologies',
+            featured: true
         }
     ]
 

@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: 'auto',
       includeAssets: ['favicon.ico', 'robots.txt', 'sitemap.xml', 'assets/**/*.{png,jpg,jpeg,svg,webp}'],
       manifest: {
         name: 'Lifeboat Technologies',
@@ -45,6 +46,10 @@ export default defineConfig({
             }
           }
         ]
+      },
+      devOptions: {
+        enabled: true,
+        type: 'module'
       }
     })
   ],

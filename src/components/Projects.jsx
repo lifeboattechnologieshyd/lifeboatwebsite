@@ -219,6 +219,22 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
                 'faculty': 'Expert',
                 'education': 'CBSE'
             }
+        },
+        {
+            id: 'orukal',
+            title: 'Orukal: Connect & Earn',
+            category: 'web',
+            description: 'A next-generation social ecosystem bridging global communication, localized economic opportunities (Gigs), and expert mentorship.',
+            image: '/assets/orukal.jpg',
+            tags: ['React', 'Python', 'Django', 'Tailwindcss'],
+            gradient: 'from-[#3234a2] to-[#32a162]',
+            link: 'https://orukal.com/',
+            github: '',
+            metrics: {
+                'users': '50K+',
+                'gigs': '10K+',
+                'experts': '2K+'
+            }
         }
     ]
 
@@ -392,8 +408,8 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
                                         {/* Category Badge */}
                                         <div className="absolute top-4 right-4">
                                             <span className={`px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm capitalize ${project.isYouTube
-                                                    ? 'bg-red-500/90 text-white'
-                                                    : 'bg-white/90 text-gray-900'
+                                                ? 'bg-red-500/90 text-white'
+                                                : 'bg-white/90 text-gray-900'
                                                 }`}>
                                                 {project.isYouTube ? '▶ YouTube' : project.category}
                                             </span>
