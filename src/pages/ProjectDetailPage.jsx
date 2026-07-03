@@ -1114,9 +1114,9 @@ Experience modern learning with expert faculty and world-class infrastructure at
                 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop',
                 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop'
             ],
-            liveLink: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            liveLink: 'https://oasispublicschool.com/',
             githubLink: '',
-            websiteLink: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            websiteLink: 'https://oasispublicschool.com/',
             metrics: {
                 students: '1K+',
                 infrastructure: 'Excellent',
@@ -1230,6 +1230,164 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                 'Micro-Job Marketplace',
                 'Expert Mentorship'
             ]
+        },
+
+        'vocabbee': {
+            title: 'VocabBee',
+            subtitle: 'Interactive Vocabulary Learning Platform',
+            category: ['web', 'mobile'],
+            tagline: 'Learn Words. Level Up. Bee Smart.',
+            description: 'VocabBee is a fun and engaging EdTech web platform that helps students and learners master vocabulary through interactive games, quizzes, and smart revision tools.',
+            longDescription: `VocabBee is an innovative EdTech platform built to make vocabulary learning genuinely enjoyable and effective for learners of all ages.
+
+By combining gamified quizzes, spaced-repetition flashcards, and interactive word games, VocabBee ensures that users not only learn new words quickly but also retain them long-term.
+
+The platform is designed with a clean, vibrant interface that motivates daily practice. Learners can track their progress, earn streaks, and compete on leaderboards — turning the often tedious task of vocabulary building into an exciting daily habit.
+
+Whether you are a school student preparing for exams, a professional expanding your English vocabulary, or a language enthusiast, VocabBee provides a personalized and adaptive learning path tailored to your level.`,
+            features: [
+                'Gamified Vocabulary Quizzes',
+                'Spaced Repetition Flashcards',
+                'Interactive Word Games',
+                'Progress Tracking & Streaks',
+                'Leaderboards & Achievements',
+                'Adaptive Learning Paths',
+                'Daily Word Challenges',
+                'Contextual Example Sentences',
+                'Audio Pronunciation Guide',
+                'Category-wise Word Sets',
+                'Smart Revision Reminders',
+                'Mobile-Responsive Design'
+            ],
+            technologies: ['React', 'JavaScript', 'Tailwindcss', 'HTML5', 'Django', 'Python'],
+            gradient: 'from-yellow-400 to-orange-500',
+            images: [
+                '/assets/vocabbee.jpg',
+                'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop'
+            ],
+            liveLink: 'https://vocabbee.com/',
+            githubLink: '',
+            websiteLink: 'https://vocabbee.com/',
+            metrics: {
+                learners: '10K+',
+                words: '50K+',
+                accuracy: '95%',
+                retention: '80%',
+                streak: '7 Days Avg',
+                rating: '4.8★'
+            },
+            timeline: '3 Months',
+            team: '4 Members',
+            client: 'VocabBee EdTech',
+            year: '2025',
+            challenges: [
+                'Making vocabulary learning engaging enough for daily use without feeling like a chore.',
+                'Implementing an effective spaced repetition algorithm that adapts to individual learners.',
+                'Balancing gamification with genuine educational value.'
+            ],
+            solutions: [
+                'Introduced streak rewards, leaderboards, and achievement badges to drive daily engagement.',
+                'Built a custom spaced repetition engine that adjusts review frequency based on user performance.',
+                'Carefully curated word sets with real-world context and example sentences for practical learning.'
+            ],
+            testimonial: {
+                text: "VocabBee turned my daily commute into a learning adventure! I have learned over 500 new words in just a month and I actually remember them.",
+                author: "Priya S.",
+                role: "Student, VocabBee User"
+            },
+            results: [
+                { label: 'Learners', value: '10K+', description: 'Active learners on platform' },
+                { label: 'Retention Rate', value: '80%', description: 'Words retained after 30 days' },
+                { label: 'Daily Active', value: '65%', description: 'Users returning daily' }
+            ],
+            keyHighlights: [
+                'Gamified EdTech Platform',
+                'Spaced Repetition Engine',
+                'Adaptive Learning',
+                'Vocabulary Mastery'
+            ]
+        },
+
+        'genzplayzone': {
+            title: 'GenZ PlayZone',
+            subtitle: 'Premium Sports Booking Arena',
+            category: ['web', 'mobile'],
+            tagline: 'Book. Play. Win. Under Neon Lights.',
+            description: 'GenZ PlayZone is Warangal\'s premier multi-sport booking arena featuring Pickle Ball, Box Cricket, Football Turf & Basketball — with smart QR-code entry and online slot booking.',
+            longDescription: `GenZ PlayZone is a cutting-edge sports facility booking platform developed for Warangal's most exciting multi-sport arena at LB Nagar, near Oasis Public School.
+
+The platform enables sports enthusiasts to browse available courts, check real-time slot availability, and instantly book their preferred sport — whether it is Pickle Ball (4 courts), Box Cricket (2 courts), a Football Turf, or the Basketball court.
+
+Upon successful booking, players receive a unique QR code for seamless, contact-free smart entry at the venue. The entire experience is designed to be fast, mobile-friendly, and hassle-free.
+
+The arena operates under vibrant cyber neon floodlights, creating an electrifying atmosphere that perfectly matches its young, energetic audience. With sessions available from early morning (4:30 AM) to late night (1:00 AM), GenZ PlayZone caters to every schedule.
+
+Built and designed by Lifeboat Technologies, the platform reflects the brand's bold identity and has helped Gen Z Play Zone establish a strong digital presence in the Warangal sports community.`,
+            features: [
+                'Online Court Booking System',
+                'Real-time Slot Availability',
+                'QR Code Smart Entry',
+                'Multi-Sport Support (Pickle Ball, Cricket, Football, Basketball)',
+                'Mobile-First Responsive Design',
+                'Instant Booking Confirmation',
+                'Advance Payment (15% Slot Booking)',
+                'Session Scheduling & Management',
+                'SEO-Optimized Local Discovery',
+                'WhatsApp Booking Integration',
+                'Sports Gallery & Facility Showcase',
+                'Customer Reviews & Ratings'
+            ],
+            technologies: ['React', 'JavaScript', 'Tailwindcss', 'Python', 'Django'],
+            gradient: 'from-green-500 to-cyan-500',
+            images: [
+                '/assets/GenZPlayZone Logo.png',
+                'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=800&h=600&fit=crop',
+                'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=600&fit=crop'
+            ],
+            liveLink: 'https://genzplayzone.com/',
+            githubLink: '',
+            websiteLink: 'https://genzplayzone.com/',
+            metrics: {
+                courts: '8+',
+                bookings: '5K+',
+                rating: '4.9/5',
+                sports: '4',
+                hours: '20+ hrs/day',
+                location: 'Warangal'
+            },
+            timeline: '2 Months',
+            team: '3 Members',
+            client: 'Gen Z Play Zone, Warangal',
+            year: '2025',
+            challenges: [
+                'Building a seamless real-time court availability system that prevents double bookings.',
+                'Implementing a QR-code based smart entry system that works reliably at the venue.',
+                'Creating a bold, energetic design that resonates with the Gen Z target audience.'
+            ],
+            solutions: [
+                'Developed a live slot management system with instant booking locks to eliminate conflicts.',
+                'Integrated a dynamic QR code generation system tied to each confirmed booking session.',
+                'Crafted a vibrant neon-inspired UI with bold typography and immersive sports imagery.'
+            ],
+            testimonial: {
+                text: "Lifeboat Technologies built exactly what we envisioned — a platform as energetic as our arena. Bookings went up 300% in the first month after launch!",
+                author: "Management Team",
+                role: "Gen Z Play Zone, Warangal"
+            },
+            results: [
+                { label: 'Bookings', value: '5K+', description: 'Slots booked online' },
+                { label: 'Rating', value: '4.9/5', description: 'Customer satisfaction score' },
+                { label: 'Growth', value: '300%', description: 'Booking increase after launch' }
+            ],
+            keyHighlights: [
+                'Multi-Sport Booking',
+                'QR Code Smart Entry',
+                'Cyber Neon Arena',
+                'Warangal\'s #1 Sports Hub'
+            ]
         }
     }
 
@@ -1295,12 +1453,11 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ delay: 0.2 }}
-                            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-sm text-white text-sm font-semibold mb-6 uppercase tracking-wider ${
-                                project.isYouTube ? 'bg-red-500/80' : 'bg-white/20'
-                            }`}
+                            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-sm text-white text-sm font-semibold mb-6 uppercase tracking-wider ${project.isYouTube ? 'bg-red-500/80' : 'bg-white/20'
+                                }`}
                         >
                             {project.isYouTube && <FaYoutube className="text-lg" />}
-                            {project.category} {project.isYouTube ? 'Channel' : 'Project'}
+                            {Array.isArray(project.category) ? project.category.join(' • ') : project.category} {project.isYouTube ? 'Channel' : 'Project'}
                         </motion.span>
 
                         {/* Title */}
@@ -1355,7 +1512,7 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                                     Subscribe on YouTube
                                 </motion.a>
                             )}
-                            
+
                             {/* Website Button */}
                             {project.liveLink && project.liveLink !== '#' && !project.isYouTube && (
                                 <motion.a
@@ -1370,7 +1527,7 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                                     Visit Website
                                 </motion.a>
                             )}
-                            
+
                             {/* Play Store Button */}
                             {project.playStoreLink && project.playStoreLink !== '' && (
                                 <motion.a
@@ -1650,7 +1807,7 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                                 <div className="flex items-center justify-between">
                                     <span className="text-gray-500">Category</span>
                                     <span className={`font-semibold capitalize px-3 py-1 rounded-full text-xs bg-gradient-to-r ${project.gradient} text-white`}>
-                                        {project.category}
+                                        {Array.isArray(project.category) ? project.category.join(' • ') : project.category}
                                     </span>
                                 </div>
                             </div>
@@ -1710,13 +1867,13 @@ Orukal prioritizes privacy with end-to-end encryption, ensuring that whether you
                 >
                     <div className="bg-gradient-to-r from-[#3234a2] to-[#32a162] rounded-3xl p-8 md:p-12 text-white text-center">
                         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                            {project.isYouTube 
-                                ? 'Want Us to Create Content for You? 🎬' 
+                            {project.isYouTube
+                                ? 'Want Us to Create Content for You? 🎬'
                                 : 'Have a Similar Project in Mind? 🚀'
                             }
                         </h2>
                         <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-                            {project.isYouTube 
+                            {project.isYouTube
                                 ? "Let's create engaging video content that captures your audience"
                                 : "Let's discuss how we can bring your vision to life with cutting-edge technology"
                             }

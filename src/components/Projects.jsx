@@ -212,7 +212,7 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
             image: '/assets/logo.jpg',
             tags: ['React', 'Tailwind', 'Education', 'School'],
             gradient: 'from-[#3234a2] to-[#32a162]',
-            link: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            link: 'https://oasispublicschool.com/',
             github: '',
             metrics: {
                 'students': '1K+',
@@ -235,13 +235,45 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
                 'gigs': '10K+',
                 'experts': '2K+'
             }
+        },
+        {
+            id: 'vocabbee',
+            title: 'VocabBee: Interactive Vocabulary Learning',
+            category: ['web', 'mobile'],
+            description: 'A fun and interactive EdTech web platform that helps students and learners master vocabulary through engaging games, quizzes, and smart revision tools.',
+            image: '/assets/vocabbee.jpg',
+            tags: ['React', 'JavaScript', 'EdTech', 'Gamification'],
+            gradient: 'from-yellow-400 to-orange-500',
+            link: 'https://vocabbee.com/',
+            github: '',
+            metrics: {
+                'learners': '10K+',
+                'words': '50K+',
+                'accuracy': '95%'
+            }
+        },
+        {
+            id: 'genzplayzone',
+            title: 'GenZ PlayZone: Premium Sports Booking Arena',
+            category: ['web', 'mobile'],
+            description: 'A smart sports court booking platform for Gen Z Play Zone, Warangal — featuring Pickle Ball, Box Cricket, Football Turf & Basketball with QR-code smart entry.',
+            image: '/assets/GenZPlayZone Logo.png',
+            tags: ['React', 'Python', 'Django', 'Tailwindcss'],
+            gradient: 'from-green-500 to-cyan-500',
+            link: 'https://genzplayzone.com/',
+            github: '',
+            metrics: {
+                'courts': '8+',
+                'bookings': '5K+',
+                'rating': '4.9/5'
+            }
         }
     ]
 
     // 👇 Filter first, then apply limit
     const filteredProjects = filter === 'all'
         ? projects
-        : projects.filter(p => p.category.toLowerCase() === filter)
+        : projects.filter(p => Array.isArray(p.category) ? p.category.includes(filter) : p.category.toLowerCase() === filter)
 
     // 👇 Apply limit if provided
     const displayedProjects = limit ? filteredProjects.slice(0, limit) : filteredProjects
@@ -411,7 +443,7 @@ const Projects = ({ limit = null, showViewAll = true }) => {  // 👈 Props add 
                                                 ? 'bg-red-500/90 text-white'
                                                 : 'bg-white/90 text-gray-900'
                                                 }`}>
-                                                {project.isYouTube ? '▶ YouTube' : project.category}
+                                                {project.isYouTube ? '▶ YouTube' : Array.isArray(project.category) ? project.category.join(' • ') : project.category}
                                             </span>
                                         </div>
                                     </div>

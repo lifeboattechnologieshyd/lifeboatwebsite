@@ -283,7 +283,7 @@ const AllProjects = () => {
             image: '/assets/logo.jpg',
             tags: ['React', 'Web Development', 'Education', 'School'],
             gradient: 'from-[#32a162] to-[#3234a2]',
-            link: 'https://main.d27jal83ewuisw.amplifyapp.com/',
+            link: 'https://oasispublicschool.com/',
             github: '#',
             metrics: {
                 'students': '1K+',
@@ -313,13 +313,53 @@ const AllProjects = () => {
             year: '2024',
             client: 'Varadhi Technologies',
             featured: true
+        },
+        {
+            id: 'vocabbee',
+            title: 'VocabBee: Interactive Vocabulary Learning',
+            category: ['web', 'mobile'],
+            description: 'A fun and interactive EdTech web platform that helps students and learners master vocabulary through engaging games, quizzes, and smart revision tools.',
+            fullDescription: 'VocabBee is an engaging EdTech platform designed to make vocabulary learning fun and effective. With gamified quizzes, spaced repetition, and interactive word games, learners of all ages can expand their vocabulary quickly and retain it longer.',
+            image: '/assets/vocabbee.jpg',
+            tags: ['React', 'JavaScript', 'EdTech', 'Gamification'],
+            gradient: 'from-yellow-400 to-orange-500',
+            link: 'https://vocabbee.com/',
+            github: '#',
+            metrics: {
+                'learners': '10K+',
+                'words': '50K+',
+                'accuracy': '95%'
+            },
+            year: '2025',
+            client: 'VocabBee EdTech',
+            featured: true
+        },
+        {
+            id: 'genzplayzone',
+            title: 'GenZ PlayZone: Premium Sports Booking Arena',
+            category: ['web', 'mobile'],
+            description: 'A smart sports court booking platform for Gen Z Play Zone, Warangal — featuring Pickle Ball, Box Cricket, Football Turf & Basketball with QR-code smart entry.',
+            fullDescription: 'GenZ PlayZone is a modern sports facility booking platform for Warangal\'s premier sports arena. Users can browse available courts, book slots, and receive a QR-code for instant smart entry — all under vibrant cyber neon floodlights.',
+            image: '/assets/GenZPlayZone Logo.png',
+            tags: ['React', 'Sports Tech', 'Booking System', 'QR Code'],
+            gradient: 'from-green-500 to-cyan-500',
+            link: 'https://genzplayzone.com/',
+            github: '#',
+            metrics: {
+                'courts': '8+',
+                'bookings': '5K+',
+                'rating': '4.9/5'
+            },
+            year: '2025',
+            client: 'Gen Z Play Zone, Warangal',
+            featured: true
         }
     ]
 
     // 🔍 Filter and Search Logic
     const filteredProjects = useMemo(() => {
         return allProjects.filter(project => {
-            const matchesFilter = filter === 'all' || project.category === filter
+            const matchesFilter = filter === 'all' || (Array.isArray(project.category) ? project.category.includes(filter) : project.category === filter)
             const matchesSearch =
                 project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -331,7 +371,7 @@ const AllProjects = () => {
     // Get category counts
     const getCategoryCount = (categoryId) => {
         if (categoryId === 'all') return allProjects.length
-        return allProjects.filter(p => p.category === categoryId).length
+        return allProjects.filter(p => Array.isArray(p.category) ? p.category.includes(categoryId) : p.category === categoryId).length
     }
 
     const handleViewProject = (projectId) => {
@@ -573,7 +613,7 @@ const AllProjects = () => {
                                                     </span>
                                                 )}
                                                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 backdrop-blur-sm text-gray-900 capitalize">
-                                                    {project.category}
+                                                    {Array.isArray(project.category) ? project.category.join(' • ') : project.category}
                                                 </span>
                                             </div>
 
