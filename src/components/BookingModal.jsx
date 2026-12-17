@@ -152,9 +152,7 @@ export default function BookingModal({ bookingContext, onClose }) {
                         className="w-full rounded-xl border border-indigo-100 bg-[#F6F8FF] px-3.5 py-3 text-sm text-[#131842] focus:border-[#00AD4A] focus:bg-white focus:outline-none"
                       >
                         <option value="Morning Batch">Morning Batch</option>
-                        <option value="Afternoon Lab">Afternoon Lab</option>
                         <option value="Evening Batch">Evening Batch</option>
-                        <option value="Weekend Workshops">Weekend Workshops</option>
                       </select>
                     </div>
                   </div>

@@ -179,9 +179,7 @@ export default function HeroSection({ onOpenWorkshops }) {
                               className="w-full rounded-xl border border-indigo-100 bg-[#F6F8FF] px-3 py-2.5 text-sm font-medium text-[#131842] focus:border-[#00AD4A] focus:bg-white focus:outline-none"
                             >
                               <option value="Morning Batch">Morning Batch</option>
-                              <option value="Afternoon Lab">Afternoon Lab</option>
                               <option value="Evening Batch">Evening Batch</option>
-                              <option value="Weekend Workshop">Weekend Workshop</option>
                             </select>
                           </div>
                         </div>
