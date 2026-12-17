@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lifeboat-indigo: #333399;
+  --color-lifeboat-indigo-dark: #1E1E6B;
+  --color-lifeboat-indigo-light: #4F4FD6;
+  --color-lifeboat-green: #00AD4A;
+  --color-lifeboat-green-bright: #14D968;
+  --color-lifeboat-green-dark: #008236;
+  --color-lifeboat-cyan: #00B8A9;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f7ff;
+    color: #131842;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(2deg);
+  }
+}
+
+@keyframes floatHorizontal {
+  0%, 100% {
+    transform: translate3d(-10px, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bannerShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  65%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-horizontal {
+  animation: floatHorizontal 9s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 7s ease infinite;
+}
+
+.animate-banner-shimmer {
+  animation: bannerShimmer 4.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #edf2ff;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #333399 0%, #00AD4A 100%);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4F4FD6 0%, #14D968 100%);
+}

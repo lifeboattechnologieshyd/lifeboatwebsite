@@ -1,160 +1,187 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { HiMenu, HiX } from 'react-icons/hi'
-import { Link, useLocation } from 'react-router-dom'
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Sparkles, Calendar } from 'lucide-react';
 
-const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false)
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-    const location = useLocation()
+const NAV_LINKS = [
+  { label: 'Home', href: '#hero' },
+  { label: 'About', href: '#about' },
+  { label: 'Courses', href: '#courses' },
+  { label: 'Support', href: '#support' },
+  { label: 'Contact', href: '#contact' },
+];
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50)
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+export default function Navbar({
+  currentPage,
+  onNavigateHomeSection,
+  onOpenWorkshops,
+  onOpenBooking,
+}) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-    // Close mobile menu when route changes
-    useEffect(() => {
-        setMobileMenuOpen(false)
-        window.scrollTo(0, 0)
-    }, [location])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    const menuItems = [
-        { name: 'Home', path: '/' },
-        { name: 'Services', path: '/services' },
-        { name: 'About', path: '/about' },
-        { name: 'Projects', path: '/projects' },
-        { name: 'Team', path: '/team' },
-        { name: 'Testimonials', path: '/testimonials' },
-        { name: 'Contact', path: '/contact' },
-    ]
+  const handleLinkClick = (e, href) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    if (onNavigateHomeSection) {
+      onNavigateHomeSection(href);
+    }
+  };
 
-    const isActive = (path) => location.pathname === path
-
-    return (
-        <motion.nav
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ type: "spring", stiffness: 100 }}
-            className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white/95 backdrop-blur-lg shadow-2xl py-2' : 'py-4 bg-transparent'
-                }`}
+  return (
+    <header
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-indigo-100 bg-white/95 py-2.5 shadow-[0_8px_30px_rgba(51,51,153,0.08)] backdrop-blur-xl'
+          : 'border-b border-indigo-100/70 bg-white/90 py-3.5 backdrop-blur-lg'
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#hero"
+          onClick={(e) => handleLinkClick(e, '#hero')}
+          className="group flex items-center gap-3"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
-                    {/* Logo */}
-                    <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center space-x-3 cursor-pointer"
-                    >
-                        <Link to="/" className="flex items-center space-x-3">
-                            <img
-                                src="/assets/life logo.png"
-                                alt="Lifeboat Technologies"
-                                className="w-12 h-12 object-contain"
-                            />
-                            <span className="text-2xl font-bold font-display text-gray-900">
-                                Lifeboat <span className="text-[#32a162]">Technologies</span>
-                            </span>
-                        </Link>
-                    </motion.div>
-
-                    {/* Desktop Menu */}
-                    <div className="hidden lg:flex items-center space-x-1">
-                        {menuItems.map((item, index) => (
-                            <motion.div
-                                key={item.name}
-                                initial={{ opacity: 0, y: -20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1 }}
-                            >
-                                <Link
-                                    to={item.path}
-                                    className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 relative group ${isActive(item.path)
-                                        ? 'text-[#3234a2]'
-                                        : 'text-gray-700 hover:text-[#3234a2]'
-                                        }`}
-                                >
-                                    {item.name}
-                                    <span
-                                        className={`absolute bottom-0 left-0 h-0.5 bg-[#3234a2] transition-all duration-300 ${isActive(item.path) ? 'w-full' : 'w-0 group-hover:w-full'
-                                            }`}
-                                    />
-                                </Link>
-                            </motion.div>
-                        ))}
-
-                        <Link to="/contact">
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="ml-4 px-6 py-3 bg-[#32a162] text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all"
-                            >
-                                Get Started
-                            </motion.button>
-                        </Link>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <motion.button
-                        whileTap={{ scale: 0.9 }}
-                        className="lg:hidden p-2 z-50"
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    >
-                        {mobileMenuOpen ? (
-                            <HiX className="w-7 h-7 text-gray-900" />
-                        ) : (
-                            <HiMenu className="w-7 h-7 text-gray-900" />
-                        )}
-                    </motion.button>
-                </div>
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-indigo-100 bg-white p-1.5 shadow-[0_4px_16px_rgba(51,51,153,0.12)] transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="/logo.png"
+              alt="Lifeboat Institute Logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-xl font-black tracking-tight text-[#333399]">
+                LIFE<span className="text-[#00AD4A]">BOAT</span>
+              </span>
+              <span className="hidden rounded-full bg-[#00AD4A]/12 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#008236] sm:inline-block">
+                Offline Campus
+              </span>
             </div>
+            <p className="text-[11px] font-semibold text-slate-500">
+              Classroom Training &amp; Live Tech Labs
+            </p>
+          </div>
+        </a>
 
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {mobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="lg:hidden bg-white/95 backdrop-blur-lg border-t border-gray-200"
-                    >
-                        <div className="px-4 py-6 space-y-1">
-                            {menuItems.map((item, index) => (
-                                <motion.div
-                                    key={item.name}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: index * 0.1 }}
-                                >
-                                    <Link
-                                        to={item.path}
-                                        className={`block px-4 py-3 rounded-lg font-medium ${isActive(item.path)
-                                            ? 'text-[#3234a2] bg-[#3234a2]/10'
-                                            : 'text-gray-700 hover:text-[#3234a2] hover:bg-gray-100'
-                                            }`}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </motion.div>
-                            ))}
-                            <Link to="/contact">
-                                <motion.button
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: menuItems.length * 0.1 }}
-                                    className="w-full mt-4 px-6 py-3 bg-[#32a162] text-white rounded-xl font-semibold"
-                                >
-                                    Get Started 🚀
-                                </motion.button>
-                            </Link>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.nav>
-    )
+        <nav className="hidden items-center gap-1 rounded-full border border-indigo-100 bg-[#F4F7FF] px-2 py-1.5 lg:flex">
+          {NAV_LINKS.slice(0, 3).map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              className="rounded-full px-4 py-1.5 text-sm font-bold text-[#1E2258] transition-all hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => onOpenWorkshops && onOpenWorkshops()}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-bold transition-all ${
+              currentPage === 'workshops'
+                ? 'bg-gradient-to-r from-[#333399] to-[#00AD4A] text-white shadow'
+                : 'text-[#1E2258] hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white'
+            }`}
+          >
+            <span>Workshops</span>
+            <span className="rounded-full bg-[#00AD4A] px-2 py-0.5 text-[10px] font-black uppercase text-white">
+              Dec 19
+            </span>
+          </button>
+
+          {NAV_LINKS.slice(3).map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              className="rounded-full px-4 py-1.5 text-sm font-bold text-[#1E2258] transition-all hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenBooking({
+                type: 'Free Demo Class',
+                title: 'Book an Offline Classroom Demo',
+              })
+            }
+            className="hidden cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#333399] via-[#2A57B8] to-[#00AD4A] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_6px_20px_rgba(0,173,74,0.28)] transition hover:scale-105 sm:inline-flex animate-gradient-shift"
+          >
+            <Sparkles className="h-4 w-4" />
+            Book Free Demo
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle Menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-indigo-100 bg-[#F4F7FF] text-[#333399] lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden border-t border-indigo-100 bg-white lg:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-4">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className="rounded-xl px-4 py-3 text-base font-bold text-[#1E2258] transition hover:bg-[#F4F7FF] hover:text-[#00AD4A]"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenWorkshops && onOpenWorkshops();
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#00AD4A] bg-[#00AD4A]/10 px-5 py-3 text-sm font-extrabold text-[#008236]"
+              >
+                <Calendar className="h-4 w-4" />
+                Dec 19 GEN AI Workshop Page
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenBooking({
+                    type: 'Free Demo Class',
+                    title: 'Book an Offline Classroom Demo',
+                  });
+                }}
+                className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#333399] to-[#00AD4A] px-5 py-3 text-base font-bold text-white"
+              >
+                <Sparkles className="h-4 w-4" />
+                Book Free Demo
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }
-
-export default Navbar

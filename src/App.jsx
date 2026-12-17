@@ -1,156 +1,236 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
+import React, { useState, useEffect, useCallback } from 'react';
+import Lenis from 'lenis';
+import TopAnnouncementBar from './components/TopAnnouncementBar.jsx';
+import Navbar from './components/Navbar.jsx';
+import HeroSection from './components/HeroSection.jsx';
+import AboutSection from './components/AboutSection.jsx';
+import CoursesSection from './components/CoursesSection.jsx';
+import WorkshopsSection from './components/WorkshopsSection.jsx';
+import RecordedAppSection from './components/RecordedAppSection.jsx';
+import CampusContactSection from './components/CampusContactSection.jsx';
+import WorkshopsPage from './components/WorkshopsPage.jsx';
+import CourseDetailPage from './components/CourseDetailPage.jsx';
+import BookingModal from './components/BookingModal.jsx';
+import { COURSES } from './data/instituteData.jsx';
 
-// Layout Components
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+function detectRouteFromLocation() {
+  if (typeof window === 'undefined') {
+    return { page: 'home', courseId: null };
+  }
+  const path = window.location.pathname;
+  const hash = window.location.hash;
 
-// Pages (Lazy Loaded)
-const HomePage = lazy(() => import('./pages/HomePage'))
-const ServicesPage = lazy(() => import('./pages/ServicesPage'))
-const AboutPage = lazy(() => import('./pages/AboutPage'))
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
-const TeamPage = lazy(() => import('./pages/TeamPage'))
-const TestimonialsPage = lazy(() => import('./pages/TestimonialsPage'))
-const ContactPage = lazy(() => import('./pages/ContactPage'))
-const CareersPage = lazy(() => import('./pages/CareersPage'))
-const OurStoryPage = lazy(() => import('./pages/OurStoryPage'))
-const AllProjects = lazy(() => import('./pages/AllProjects'))
-const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
-const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'))
-
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-white/50 backdrop-blur-sm fixed inset-0 z-[100]">
-    <div className="w-16 h-16 border-4 border-[#32a162] border-t-transparent rounded-full animate-spin"></div>
-  </div>
-)
-
-const ScrollToTop = () => {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const toggleVisible = () => {
-      setVisible(window.pageYOffset > 300)
-    }
-    window.addEventListener('scroll', toggleVisible)
-    return () => window.removeEventListener('scroll', toggleVisible)
-  }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  if (path === '/workshops' || hash === '#/workshops') {
+    return { page: 'workshops', courseId: null };
   }
 
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0, y: 100 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0, y: 100 }}
-          whileHover={{ scale: 1.1, y: -5 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center bg-gradient-to-r from-[#32a162] to-[#3234a2] text-white"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-          </svg>
-        </motion.button>
-      )}
-    </AnimatePresence>
-  )
+  const courseMatch =
+    path.match(/^\/courses\/([^/]+)\/?$/) || hash.match(/^#\/courses\/([^/]+)\/?$/);
+  if (courseMatch) {
+    const found = COURSES.find((c) => c.id === courseMatch[1]);
+    if (found) {
+      return { page: 'course', courseId: found.id };
+    }
+  }
+
+  return { page: 'home', courseId: null };
 }
 
-const InitialLoadingScreen = () => {
+export default function App() {
+  const [route, setRoute] = useState(detectRouteFromLocation);
+  const [bookingContext, setBookingContext] = useState(null);
+
+  const selectedCourse =
+    route.page === 'course'
+      ? COURSES.find((c) => c.id === route.courseId) || COURSES[0]
+      : null;
+
+  const scrollToTopImmediate = () => {
+    requestAnimationFrame(() => {
+      if (window.__lifeboatLenis) {
+        window.__lifeboatLenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    });
+  };
+
+  const scrollToSection = useCallback((hash) => {
+    const attemptScroll = (tries = 0) => {
+      const target = document.querySelector(hash);
+      if (target) {
+        if (window.__lifeboatLenis) {
+          window.__lifeboatLenis.scrollTo(target, { offset: -84 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        return;
+      }
+      if (tries < 12) {
+        requestAnimationFrame(() => attemptScroll(tries + 1));
+      }
+    };
+    requestAnimationFrame(() => attemptScroll(0));
+  }, []);
+
+  const openWorkshopsPage = useCallback(() => {
+    setRoute({ page: 'workshops', courseId: null });
+    if (window.location.pathname !== '/workshops') {
+      window.history.pushState({ page: 'workshops' }, '', '/workshops');
+    }
+    scrollToTopImmediate();
+  }, []);
+
+  const openCoursePage = useCallback((course) => {
+    if (!course) return;
+    setRoute({ page: 'course', courseId: course.id });
+    const targetPath = `/courses/${course.id}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ page: 'course', courseId: course.id }, '', targetPath);
+    }
+    scrollToTopImmediate();
+  }, []);
+
+  const navigateHomeSection = useCallback(
+    (hash = '#hero') => {
+      const wasSubpage = route.page !== 'home';
+      setRoute({ page: 'home', courseId: null });
+      const nextUrl = `/${hash === '#hero' ? '' : hash}`;
+      if (window.location.pathname !== '/' || window.location.hash !== (hash === '#hero' ? '' : hash)) {
+        window.history.pushState({ page: 'home' }, '', nextUrl);
+      }
+      if (wasSubpage) {
+        scrollToSection(hash);
+      } else {
+        scrollToSection(hash);
+      }
+    },
+    [route.page, scrollToSection]
+  );
+
+  useEffect(() => {
+    if (route.page === 'workshops') {
+      document.title = 'GEN AI Live Offline Workshop (Dec 19) | Lifeboat Institute';
+    } else if (route.page === 'course' && selectedCourse) {
+      document.title = `${selectedCourse.name} (${selectedCourse.shortCode}) | Lifeboat Institute`;
+    } else {
+      document.title = 'Lifeboat Institute — Offline Tech Classes, Workshops & Recorded App';
+    }
+  }, [route.page, selectedCourse]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = detectRouteFromLocation();
+      setRoute(next);
+      if (next.page !== 'home') {
+        scrollToTopImmediate();
+      } else if (window.location.hash) {
+        scrollToSection(window.location.hash);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [scrollToSection]);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+    });
+    window.__lifeboatLenis = lenis;
+
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    const handleAnchorClick = (e) => {
+      if (e.defaultPrevented) return;
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      e.preventDefault();
+      if (route.page !== 'home') {
+        navigateHomeSection(hash);
+      } else {
+        scrollToSection(hash);
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      if (window.__lifeboatLenis === lenis) {
+        delete window.__lifeboatLenis;
+      }
+      lenis.destroy();
+    };
+  }, [route.page, navigateHomeSection, scrollToSection]);
+
   return (
-    <div className="fixed inset-0 bg-gray-900 flex items-center justify-center z-50">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="text-center"
-      >
-        <motion.div
-          animate={{ rotate: [0, 360], scale: [1, 1.2, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="w-24 h-24 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden"
-        >
-          <img src="/assets/life logo.png" alt="Lifeboat" className="w-full h-full object-contain" />
-        </motion.div>
+    <div className="relative min-h-screen overflow-x-clip bg-[#F4F7FF] text-[#131842]">
+      {/* Top Scrolling Workshops & Hackathons Banner Above Header */}
+      <TopAnnouncementBar
+        onOpenWorkshops={openWorkshopsPage}
+        onNavigateSection={navigateHomeSection}
+      />
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="text-3xl font-bold text-white mb-2 font-display"
-        >
-          Lifeboat Technologies
-        </motion.h2>
+      {/* Sticky Header */}
+      <Navbar
+        currentPage={route.page}
+        onNavigateHomeSection={navigateHomeSection}
+        onOpenWorkshops={openWorkshopsPage}
+        onOpenBooking={setBookingContext}
+      />
 
-        <div className="w-80 h-2 bg-gray-800 rounded-full overflow-hidden mx-auto mt-6">
-          <motion.div
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-            className="h-full bg-gradient-to-r from-[#3234a2] via-[#32a162] to-[#3234a2]"
+      {/* Active Page View */}
+      {route.page === 'workshops' ? (
+        <main className="relative z-10">
+          <WorkshopsPage
+            onBackHome={() => navigateHomeSection('#hero')}
+            onOpenBooking={setBookingContext}
           />
-        </div>
-      </motion.div>
+        </main>
+      ) : route.page === 'course' && selectedCourse ? (
+        <main className="relative z-10">
+          <CourseDetailPage
+            course={selectedCourse}
+            onBackCourses={() => navigateHomeSection('#courses')}
+            onSelectCoursePage={openCoursePage}
+            onOpenWorkshops={openWorkshopsPage}
+          />
+        </main>
+      ) : (
+        <main className="relative z-10">
+          <HeroSection onOpenWorkshops={openWorkshopsPage} />
+          <AboutSection />
+          <CoursesSection
+            onSelectCourse={openCoursePage}
+            onOpenBooking={setBookingContext}
+          />
+          <WorkshopsSection
+            onOpenBooking={setBookingContext}
+            onOpenWorkshopsPage={openWorkshopsPage}
+          />
+          <RecordedAppSection onOpenBooking={setBookingContext} />
+          <CampusContactSection
+            onOpenBooking={setBookingContext}
+            onOpenWorkshops={openWorkshopsPage}
+            onSelectCourse={openCoursePage}
+          />
+        </main>
+      )}
+
+      {/* Booking Modal */}
+      <BookingModal
+        bookingContext={bookingContext}
+        onClose={() => setBookingContext(null)}
+      />
     </div>
-  )
+  );
 }
-
-function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      easing: 'ease-out-cubic',
-      offset: 50
-    })
-
-    const timer = setTimeout(() => setLoading(false), 2000)
-    return () => clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = loading ? 'hidden' : 'unset'
-  }, [loading])
-
-  if (loading) return <InitialLoadingScreen />
-
-  return (
-    <Router>
-      <div className="relative min-h-screen bg-white">
-        <Navbar />
-
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/testimonials" element={<TestimonialsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/careers" element={<CareersPage />} />
-            <Route path="/our-story" element={<OurStoryPage />} />
-            <Route path="/projects" element={<AllProjects />} />
-            <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
-            {/* <Route path="/services" element={<AllServices />} /> */}
-            <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
-          </Routes>
-        </Suspense>
-
-        <Footer />
-        <ScrollToTop />
-      </div>
-    </Router>
-  )
-}
-
-export default App
