@@ -629,7 +629,7 @@ export default function WorkshopsPage({ onBackHome }) {
         {/* Workshop Perks Strip */}
         <div className="mt-14 grid gap-4 rounded-3xl border border-indigo-100 bg-white p-6 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Laptop, title: 'Offline Lab Systems', desc: 'Dedicated workstations & real Cisco hardware' },
+            { icon: Laptop, title: 'Offline Lab Systems', desc: 'Dedicated classroom workstations & guided AI sandboxes' },
             { icon: Code2, title: 'Live Project Build', desc: 'Leave every workshop with a working build' },
             { icon: Award, title: 'Verified Certificate', desc: 'Lifeboat Institute workshop completion badge' },
             { icon: Smartphone, title: 'Recorded App Follow-up', desc: 'Continue revising on our mobile app' },

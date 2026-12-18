@@ -25,8 +25,8 @@ export default function AboutSection() {
           </div>
           <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
             Lifeboat is built around real classroom interaction. Students train face-to-face with
-            mentors on live coding projects, cloud clusters, desktop teardowns, and Cisco hardware
-            racks—backed by recorded video revision on our mobile app.
+            mentors on live coding projects, GEN AI workflows, AWS cloud clusters, and mobile app
+            builds—backed by recorded video revision on our mobile app.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default function AboutSection() {
                 <div className="mt-6 grid gap-2.5 border-t border-indigo-50 pt-5 sm:grid-cols-2">
                   {[
                     'Face-to-face classroom guidance',
-                    'Hands-on physical routers & hardware',
+                    'Hands-on AI, Cloud & Mobile labs',
                     'Live coding & project reviews',
                     'App revision for every topic',
                   ].map((item) => (

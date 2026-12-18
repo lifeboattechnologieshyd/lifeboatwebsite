@@ -90,8 +90,8 @@ export default function CampusContactSection({ onOpenWorkshops, onSelectCourse }
                       Offline Training Campus
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      Open Mon – Sat, 9:00 AM – 7:30 PM for student counseling and hardware/Cisco
-                      lab walkthroughs.
+                      Open Mon – Sat, 9:00 AM – 7:30 PM for student counseling and offline
+                      classroom walkthroughs.
                     </p>
                   </div>
                 </div>
@@ -138,8 +138,8 @@ export default function CampusContactSection({ onOpenWorkshops, onSelectCourse }
                       College Workshops &amp; Bootcamps
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      Partner with Lifeboat trainers for hands-on GEN AI, Cloud, Python, and Cisco
-                      campus bootcamps.
+                      Partner with Lifeboat trainers for hands-on GEN AI, FullStack, Python, and
+                      Cloud campus bootcamps.
                     </p>
                   </div>
                 </div>
@@ -298,17 +298,17 @@ export default function CampusContactSection({ onOpenWorkshops, onSelectCourse }
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-indigo-100/80">
-                Hands-on offline classroom training across GEN AI, FullStack Development, Python,
-                AWS, iOS, Android, Flutter, Web, DevOps, Hardware, Windows Server, and Cisco CCNA—plus
-                weekend workshops and our recorded classes app.
+                Hands-on offline classroom training across GEN AI, Vibe Coding, MERN/MEAN/Python/Java
+                FullStack, Web &amp; Databases, Mobile (iOS/Android/Kotlin/KMP/Flutter), AWS &amp;
+                DevOps—plus our recorded classes app.
               </p>
             </div>
 
             <div className="md:col-span-5">
               <h3 className="font-display text-sm font-extrabold uppercase tracking-wider text-[#66FFA8]">
-                Our 13 Offline Courses
+                Our {COURSES.length} Offline Courses
               </h3>
-              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+              <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 sm:grid-cols-3">
                 {COURSES.map((c) => (
                   <button
                     key={c.id}

@@ -26,11 +26,11 @@ export default function HeroSection({ onOpenWorkshops }) {
 
   useEffect(() => {
     if (isFormActive) return undefined;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isFormActive]);
+    }, 16000);
+    return () => clearTimeout(timer);
+  }, [isFormActive, activeIndex]);
 
   const currentSlide = HERO_SLIDES[activeIndex];
 
@@ -71,7 +71,7 @@ export default function HeroSection({ onOpenWorkshops }) {
             initial={{ opacity: 0.25, scale: 1.06 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.25 }}
-            transition={{ duration: 0.85, ease: 'easeOut' }}
+            transition={{ duration: 1.25, ease: 'easeOut' }}
             className="absolute inset-0"
           >
             <img
@@ -96,7 +96,7 @@ export default function HeroSection({ onOpenWorkshops }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.65 }}
                 className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10"
               >
                 {/* LEFT SIDE: Student Quick Enquiry Contact Form */}
@@ -278,7 +278,7 @@ export default function HeroSection({ onOpenWorkshops }) {
                         className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-md"
                       >
                         <p className="font-display text-2xl font-black text-[#66FFA8]">
-                          {st.value}
+                          {st.label === 'Career Courses' ? COURSES.length : st.value}
                         </p>
                         <p className="text-xs font-semibold text-indigo-100/90">{st.label}</p>
                       </div>
@@ -290,7 +290,7 @@ export default function HeroSection({ onOpenWorkshops }) {
                       href="#courses"
                       className="inline-flex items-center gap-2 rounded-2xl bg-[#00AD4A] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(0,173,74,0.4)] transition hover:scale-105 hover:bg-[#14D968]"
                     >
-                      Explore All 13 Courses
+                      Explore All {COURSES.length} Courses
                       <ArrowRight className="h-4 w-4" />
                     </a>
                     {onOpenWorkshops && (
@@ -319,7 +319,7 @@ export default function HeroSection({ onOpenWorkshops }) {
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.65 }}
                 className="max-w-3xl py-6"
               >
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#14D968]/50 bg-[#00AD4A]/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#8EFFBC] backdrop-blur-md">

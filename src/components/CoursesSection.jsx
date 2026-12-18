@@ -1,26 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect, Suspense } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useScroll,
-} from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Terminal,
-  Cloud,
-  Smartphone,
-  Tablet,
-  Layers,
-  Globe,
-  GitBranch,
-  Network,
-  Cpu,
-  Server,
-  Router,
-  Brain,
-  Code2,
   Search,
   Clock,
   ArrowUpRight,
@@ -35,196 +16,151 @@ import {
   Wrench,
 } from 'lucide-react';
 import { COURSES, COURSE_CATEGORIES, TRACK_GUIDE } from '../data/instituteData.jsx';
+import { COURSE_ICONS } from '../data/courseIcons.jsx';
 
 const CoursesBackground3D = React.lazy(() => import('./CoursesBackground3D.jsx'));
-
-const COURSE_ICONS = {
-  'gen-ai': Brain,
-  fullstack: Code2,
-  python: Terminal,
-  aws: Cloud,
-  ios: Tablet,
-  android: Smartphone,
-  flutter: Layers,
-  web: Globe,
-  devops: GitBranch,
-  networking: Network,
-  hardware: Cpu,
-  'windows-server': Server,
-  ccna: Router,
-};
 
 function CinematicCourseCard({
   course,
   index,
   isHighlighted,
+  isFocusedReturn,
   isDimmed,
   onSelectCourse,
   onOpenBooking,
 }) {
-  const outerRef = useRef(null);
   const cardRef = useRef(null);
   const [hovered, setHovered] = useState(false);
   const [flipped, setFlipped] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    offset: ['start 96%', 'start 42%'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 22,
-    restDelta: 0.001,
-  });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: '50%', gy: '50%' });
 
   const col = index % 3;
-  const startRotateY = col === 0 ? -36 : col === 2 ? 36 : 0;
-  const startRotateX = col === 1 ? 30 : 18;
-
-  const entryY = useTransform(smoothScroll, [0, 1], [90, 0]);
-  const entryScale = useTransform(smoothScroll, [0, 1], [0.74, 1]);
-  const entryRotateX = useTransform(smoothScroll, [0, 1], [startRotateX, 0]);
-  const entryRotateY = useTransform(smoothScroll, [0, 1], [startRotateY, 0]);
-  const entryOpacity = useTransform(smoothScroll, [0, 0.35, 1], [0.15, 0.78, 1]);
-
-  const imgScale = useTransform(smoothScroll, [0, 1], [1.28, 1.03]);
-  const imgBlur = useTransform(smoothScroll, [0, 0.75, 1], ['blur(7px)', 'blur(2px)', 'blur(0px)']);
-  const sheenX = useTransform(smoothScroll, [0.15, 0.95], ['-130%', '165%']);
-
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const tiltSpring = { stiffness: 210, damping: 20 };
-  const tiltX = useSpring(useTransform(mouseY, [0, 1], [9, -9]), tiltSpring);
-  const tiltY = useSpring(useTransform(mouseX, [0, 1], [-9, 9]), tiltSpring);
-  const glareX = useSpring(useTransform(mouseX, [0, 1], ['0%', '100%']), tiltSpring);
-  const glareY = useSpring(useTransform(mouseY, [0, 1], ['0%', '100%']), tiltSpring);
-  const glareBg = useTransform(
-    [glareX, glareY],
-    ([gx, gy]) =>
-      `radial-gradient(circle 260px at ${gx} ${gy}, rgba(20, 217, 104, 0.32), rgba(79, 79, 224, 0.16) 50%, transparent 80%)`
-  );
+  const startRotateY = col === 0 ? -16 : col === 2 ? 16 : 0;
+  const startRotateX = col === 1 ? 14 : 10;
 
   const Icon = COURSE_ICONS[course.id] || Terminal;
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width;
-    const ny = (e.clientY - rect.top) / rect.height;
-    mouseX.set(Math.max(0, Math.min(1, nx)));
-    mouseY.set(Math.max(0, Math.min(1, ny)));
+    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    setTilt({
+      rx: (0.5 - ny) * 14,
+      ry: (nx - 0.5) * 14,
+      gx: `${Math.round(nx * 100)}%`,
+      gy: `${Math.round(ny * 100)}%`,
+    });
   };
 
   const handleMouseLeave = () => {
     setHovered(false);
-    mouseX.set(0.5);
-    mouseY.set(0.5);
+    setTilt({ rx: 0, ry: 0, gx: '50%', gy: '50%' });
   };
 
   return (
-    <motion.div
-      layout
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.25 }}
-      className="relative min-h-[470px]"
+    <div
+      id={`course-card-${course.id}`}
+      data-course-id={course.id}
+      className="relative h-[535px] sm:h-[520px]"
     >
-      <div
-        ref={outerRef}
-        className="relative h-full min-h-[470px]"
-        style={{ perspective: 1400 }}
-      >
+      <div className="relative h-full" style={{ perspective: 1200 }}>
         <motion.div
-          style={{
-            y: entryY,
-            scale: entryScale,
-            rotateX: entryRotateX,
-            rotateY: entryRotateY,
-            opacity: entryOpacity,
-            transformStyle: 'preserve-3d',
+          initial={{
+            opacity: 0,
+            y: 26,
+            scale: 0.94,
+            rotateX: startRotateX,
+            rotateY: startRotateY,
           }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+          }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.45, delay: (index % 3) * 0.05, ease: 'easeOut' }}
+          style={{ transformStyle: 'preserve-3d' }}
           className="h-full"
         >
-          <motion.div
+          <div
             ref={cardRef}
             onMouseEnter={() => setHovered(true)}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{
-              rotateX: tiltX,
-              rotateY: tiltY,
-              transformStyle: 'preserve-3d',
-            }}
-            animate={{
+              transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${
+                isHighlighted || isFocusedReturn ? 1.02 : 1
+              })`,
               opacity: isDimmed ? 0.42 : 1,
-              scale: isHighlighted ? 1.03 : 1,
+              transformStyle: 'preserve-3d',
+              transition: hovered
+                ? 'transform 0.12s ease-out, opacity 0.25s ease'
+                : 'transform 0.35s ease-out, opacity 0.25s ease',
             }}
-            transition={{ duration: 0.28 }}
-            className="relative h-full w-full"
+            className="relative h-full w-full will-change-transform"
           >
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute -bottom-4 left-6 right-6 h-8 rounded-full blur-2xl transition-opacity duration-500 ${
-                hovered || isHighlighted ? 'bg-[#00AD4A]/55 opacity-100' : 'bg-[#333399]/40 opacity-65'
+              className={`pointer-events-none absolute -bottom-3 left-6 right-6 h-7 rounded-full blur-xl transition-opacity duration-300 ${
+                hovered || isHighlighted || isFocusedReturn
+                  ? 'bg-[#00AD4A]/50 opacity-100'
+                  : 'bg-[#333399]/35 opacity-55'
               }`}
             />
 
             <motion.div
               animate={{ rotateY: flipped ? 180 : 0 }}
-              transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+              transition={{ type: 'spring', stiffness: 170, damping: 22 }}
               style={{ transformStyle: 'preserve-3d' }}
-              className="relative h-full min-h-[470px] w-full"
+              className="relative h-full w-full"
             >
               {/* FRONT FACE */}
               <div
                 onClick={() => onSelectCourse(course)}
                 style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                 className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[28px] border transition-colors duration-300 ${
-                  isHighlighted
-                    ? 'border-[#14D968] bg-[#10164B] shadow-[0_0_55px_rgba(0,173,74,0.4)]'
-                    : hovered
-                      ? 'border-[#00AD4A]/80 bg-[#0F1545] shadow-[0_28px_70px_rgba(0,0,0,0.65)]'
-                      : 'border-white/16 bg-[#0B1038]/95 shadow-[0_18px_50px_rgba(0,0,0,0.5)]'
+                  flipped ? 'pointer-events-none' : ''
+                } ${
+                  isFocusedReturn
+                    ? 'border-[#7CFFB2] bg-[#10164B] ring-2 ring-[#14D968]/80 shadow-[0_0_55px_rgba(20,217,104,0.45)]'
+                    : isHighlighted
+                      ? 'border-[#14D968] bg-[#10164B] shadow-[0_0_50px_rgba(0,173,74,0.38)]'
+                      : hovered
+                        ? 'border-[#00AD4A]/80 bg-[#0F1545] shadow-[0_24px_60px_rgba(0,0,0,0.6)]'
+                        : 'border-white/16 bg-[#0B1038]/95 shadow-[0_16px_44px_rgba(0,0,0,0.45)]'
                 }`}
               >
-                <motion.div
-                  aria-hidden="true"
-                  style={{ x: sheenX }}
-                  className="pointer-events-none absolute inset-y-0 -left-1/2 z-30 w-1/2 skew-x-[-24deg] bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                />
-
-                <motion.div
+                <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
                   style={{
-                    opacity: hovered ? 0.55 : 0,
-                    background: glareBg,
+                    opacity: hovered ? 0.52 : 0,
+                    background: `radial-gradient(circle 240px at ${tilt.gx} ${tilt.gy}, rgba(20, 217, 104, 0.3), rgba(79, 79, 224, 0.14) 50%, transparent 80%)`,
                   }}
                 />
 
-                <div>
-                  <div className="relative h-48 overflow-hidden">
-                    <motion.img
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <div className="relative h-48 shrink-0 overflow-hidden">
+                    <img
                       src={course.image}
                       alt={course.name}
-                      style={{ scale: imgScale, filter: imgBlur }}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div
                       className={`absolute inset-0 bg-gradient-to-tr ${course.gradient} opacity-55 mix-blend-multiply`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1038] via-[#0B1038]/35 to-transparent" />
 
-                    <div
-                      style={{ transform: 'translateZ(42px)' }}
-                      className="absolute top-4 right-4 left-4 flex items-start justify-between"
-                    >
-                      <motion.div
-                        animate={hovered ? { y: [-3, 3, -3] } : { y: 0 }}
-                        transition={{ duration: 2.2, repeat: hovered ? Infinity : 0, ease: 'easeInOut' }}
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-white/30 bg-gradient-to-br ${course.gradient} text-white shadow-[0_12px_30px_rgba(0,0,0,0.45)]`}
+                    <div className="absolute top-4 right-4 left-4 flex items-start justify-between gap-2">
+                      <div
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-gradient-to-br ${course.gradient} text-white shadow-[0_10px_24px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:-translate-y-0.5`}
                       >
                         <Icon className="h-6 w-6" />
-                      </motion.div>
+                      </div>
 
                       <div className="flex flex-col items-end gap-1.5">
                         <div className="flex items-center gap-1.5">
@@ -233,35 +169,32 @@ function CinematicCourseCard({
                               NEW
                             </span>
                           )}
-                          <span className="rounded-full border border-white/25 bg-[#090C2B]/70 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-md">
+                          <span className="rounded-full border border-white/25 bg-[#090C2B]/85 px-2.5 py-0.5 text-[11px] font-bold text-white">
                             {course.category}
                           </span>
                         </div>
-                        <span className="rounded-md bg-black/45 px-2 py-0.5 font-mono text-[10px] font-bold text-[#7CFFB2] backdrop-blur-sm">
+                        <span className="rounded-md bg-black/60 px-2 py-0.5 font-mono text-[10px] font-bold text-[#7CFFB2]">
                           {course.shortCode}
                         </span>
                       </div>
                     </div>
 
-                    <div
-                      style={{ transform: 'translateZ(34px)' }}
-                      className="absolute right-5 bottom-3 left-5"
-                    >
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#66FFA8]">
+                    <div className="absolute right-5 bottom-3 left-5">
+                      <p className="truncate text-[11px] font-bold uppercase tracking-wider text-[#66FFA8]">
                         {course.mode}
                       </p>
-                      <h3 className="font-display text-2xl font-black tracking-tight text-white">
+                      <h3 className="truncate font-display text-2xl font-black tracking-tight text-white">
                         {course.name}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="p-6 pt-4 pb-3">
-                    <p className="text-sm leading-relaxed text-indigo-100/85">
+                  <div className="flex flex-1 flex-col justify-between p-5 pb-4">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-indigo-100/85">
                       {course.tagline}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                       {course.tools.slice(0, 4).map((tool) => (
                         <span
                           key={tool}
@@ -279,10 +212,7 @@ function CinematicCourseCard({
                   </div>
                 </div>
 
-                <div
-                  style={{ transform: 'translateZ(48px)' }}
-                  className="flex items-center justify-between gap-2 border-t border-white/10 px-6 py-4"
-                >
+                <div className="flex shrink-0 items-center justify-between gap-2 border-t border-white/10 px-5 py-3.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-200/85">
                     <Clock className="h-3.5 w-3.5 text-[#14D968]" />
                     {course.duration}
@@ -295,12 +225,12 @@ function CinematicCourseCard({
                         e.stopPropagation();
                         setFlipped(true);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:border-[#00AD4A] hover:bg-[#00AD4A]"
+                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-white/12 px-3 py-1.5 text-[11px] font-bold text-white transition hover:border-[#00AD4A] hover:bg-[#00AD4A]"
                     >
                       <RotateCw className="h-3 w-3" />
                       Modules
                     </button>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#333399] to-[#00AD4A] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#333399] to-[#00AD4A] px-3 py-1.5 text-[11px] font-extrabold text-white shadow">
                       Full Syllabus
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -315,54 +245,60 @@ function CinematicCourseCard({
                   WebkitBackfaceVisibility: 'hidden',
                   transform: 'rotateY(180deg)',
                 }}
-                className="absolute inset-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#00AD4A]/65 bg-gradient-to-br from-[#121852] via-[#0B1038] to-[#062F24] p-6 text-white shadow-[0_28px_70px_rgba(0,173,74,0.28)]"
+                className={`absolute inset-0 flex h-full w-full flex-col overflow-hidden rounded-[28px] border border-[#00AD4A]/65 bg-gradient-to-br from-[#121852] via-[#0B1038] to-[#062F24] p-5 text-white shadow-[0_24px_60px_rgba(0,173,74,0.25)] ${
+                  !flipped ? 'pointer-events-none' : ''
+                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between border-b border-white/12 pb-3">
-                    <div>
-                      <span className="font-mono text-[11px] font-bold text-[#66FFA8]">
-                        {course.shortCode} • PRACTICAL MODULES
-                      </span>
-                      <h3 className="font-display text-xl font-black text-white">{course.name}</h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setFlipped(false)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20"
-                    >
-                      <RotateCw className="h-3.5 w-3.5" />
-                      Overview
-                    </button>
+                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/12 pb-3">
+                  <div className="min-w-0">
+                    <span className="block truncate font-mono text-[10px] font-bold uppercase tracking-wider text-[#66FFA8]">
+                      {course.shortCode} • PRACTICAL MODULES
+                    </span>
+                    <h3 className="truncate font-display text-lg font-black text-white sm:text-xl">
+                      {course.name}
+                    </h3>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setFlipped(false)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border border-white/20 bg-white/12 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20"
+                  >
+                    <RotateCw className="h-3.5 w-3.5" />
+                    Overview
+                  </button>
+                </div>
 
-                  <div className="mt-3 rounded-xl border border-[#00AD4A]/35 bg-[#00AD4A]/12 p-3">
+                <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto py-3 pr-0.5">
+                  <div className="rounded-xl border border-[#00AD4A]/35 bg-[#00AD4A]/12 p-3">
                     <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#7CFFB2]">
-                      <Wrench className="h-3 w-3" />
+                      <Wrench className="h-3 w-3 shrink-0" />
                       Real Lab Setup
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-indigo-100">{course.labFocus}</p>
+                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-indigo-100">
+                      {course.labFocus}
+                    </p>
                   </div>
 
-                  <ul className="mt-4 space-y-2">
+                  <ul className="space-y-1.5">
                     {course.modules.slice(0, 4).map((m, idx) => (
                       <li
                         key={m}
-                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/6 px-3 py-2 text-xs text-indigo-100"
+                        className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/6 px-2.5 py-2 text-[11.5px] leading-snug text-indigo-100"
                       >
                         <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#333399] to-[#00AD4A] text-[10px] font-bold text-white">
                           {idx + 1}
                         </span>
-                        <span>{m}</span>
+                        <span className="line-clamp-2">{m}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-white/12 pt-4">
+                <div className="flex shrink-0 items-center justify-between gap-2.5 border-t border-white/12 pt-3.5">
                   <button
                     type="button"
                     onClick={() => onSelectCourse(course)}
-                    className="cursor-pointer rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20"
+                    className="cursor-pointer whitespace-nowrap rounded-xl border border-white/20 bg-white/12 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
                   >
                     Full Details
                   </button>
@@ -374,17 +310,17 @@ function CinematicCourseCard({
                         title: `${course.name} (${course.shortCode})`,
                       })
                     }
-                    className="cursor-pointer rounded-xl bg-gradient-to-r from-[#00AD4A] to-[#333399] px-5 py-2.5 text-xs font-extrabold text-white shadow-lg hover:scale-105"
+                    className="flex-1 cursor-pointer truncate whitespace-nowrap rounded-xl bg-gradient-to-r from-[#00AD4A] to-[#333399] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-lg transition hover:brightness-110"
                   >
-                    Join {course.name} Demo
+                    Book Free Demo
                   </button>
                 </div>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -421,7 +357,7 @@ function Course3DCoverflow({ courses, onSelectCourse, onOpenBooking }) {
       className="mt-10"
     >
       <div
-        className="relative flex h-[470px] w-full items-center justify-center overflow-hidden rounded-[32px] border border-white/12 bg-[#070B28]/80 px-4 backdrop-blur-xl"
+        className="relative flex h-[490px] w-full items-center justify-center overflow-hidden rounded-[32px] border border-white/12 bg-[#070B28]/80 px-4 backdrop-blur-xl"
         style={{ perspective: 1500 }}
       >
         {courses.map((course, idx) => {
@@ -453,7 +389,7 @@ function Course3DCoverflow({ courses, onSelectCourse, onOpenBooking }) {
                 transformStyle: 'preserve-3d',
                 zIndex: 30 - abs * 10,
               }}
-              className={`absolute flex h-[390px] w-[290px] cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border sm:w-[340px] ${
+              className={`absolute flex h-[410px] w-[290px] cursor-pointer flex-col justify-between overflow-hidden rounded-[26px] border sm:w-[340px] ${
                 isCenter
                   ? 'border-[#00AD4A] bg-[#10164B] shadow-[0_30px_90px_rgba(0,173,74,0.35)]'
                   : 'border-white/20 bg-[#0B1038]/95 shadow-2xl'
@@ -479,7 +415,7 @@ function Course3DCoverflow({ courses, onSelectCourse, onOpenBooking }) {
                   </span>
                 </div>
 
-                <h3 className="absolute right-4 bottom-3 left-4 font-display text-2xl font-black text-white">
+                <h3 className="absolute right-4 bottom-3 left-4 truncate font-display text-2xl font-black text-white">
                   {course.name}
                 </h3>
               </div>
@@ -532,7 +468,7 @@ function Course3DCoverflow({ courses, onSelectCourse, onOpenBooking }) {
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-white/6 px-6 py-4 backdrop-blur-md">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[#66FFA8]">
-            Focused Course {safeCenter + 1} / {count}
+            Featured Course Spotlight
           </span>
           <h4 className="font-display text-xl font-black text-white">{activeCourse.name}</h4>
         </div>
@@ -562,11 +498,20 @@ function Course3DCoverflow({ courses, onSelectCourse, onOpenBooking }) {
   );
 }
 
-export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
+export default function CoursesSection({ onSelectCourse, onOpenBooking, focusedCourseId }) {
   const [activeCategory, setActiveCategory] = useState('All Courses');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTrackGuide, setSelectedTrackGuide] = useState(null);
   const [viewMode, setViewMode] = useState('grid');
+
+  useEffect(() => {
+    if (focusedCourseId) {
+      setActiveCategory('All Courses');
+      setSearchQuery('');
+      setSelectedTrackGuide(null);
+      setViewMode('grid');
+    }
+  }, [focusedCourseId]);
 
   const filteredCourses = useMemo(() => {
     return COURSES.filter((course) => {
@@ -592,11 +537,15 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
   return (
     <section
       id="courses"
-      className="relative z-10 overflow-hidden bg-gradient-to-b from-[#060920] via-[#0C1240] to-[#070B28] py-20 text-white sm:py-28"
+      className="relative z-10 overflow-x-clip bg-gradient-to-b from-[#060920] via-[#0C1240] to-[#070B28] py-20 text-white sm:py-28"
     >
-      <Suspense fallback={null}>
-        <CoursesBackground3D />
-      </Suspense>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <Suspense fallback={null}>
+            <CoursesBackground3D />
+          </Suspense>
+        </div>
+      </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -608,7 +557,7 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#00AD4A]/50 bg-[#00AD4A]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#66FFA8] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
-            13 Job-Ready Offline Programs
+            {COURSES.length} Job-Ready Offline Programs
           </span>
           <h2 className="mt-4 font-display text-3xl font-black tracking-tight text-white sm:text-5xl">
             Industry-Focused Courses Built for{' '}
@@ -618,9 +567,9 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-indigo-100/80 sm:text-base">
             Train face-to-face with experienced mentors across{' '}
-            <strong className="text-[#66FFA8]">GEN AI</strong>,{' '}
-            <strong className="text-white">FullStack Development</strong>, Cloud DevOps, Mobile
-            Apps, and Cisco Networking. Preview lab modules or open the full practical syllabus.
+            <strong className="text-[#66FFA8]">GEN AI &amp; Vibe Coding</strong>,{' '}
+            <strong className="text-white">MERN / MEAN / Python / Java FullStack</strong>, Databases,
+            Cloud DevOps &amp; Mobile Apps. Preview lab modules or open the full practical syllabus.
           </p>
         </motion.div>
 
@@ -668,8 +617,8 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-stretch justify-between gap-4 xl:flex-row xl:items-center">
-          <div className="flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             {COURSE_CATEGORIES.map((category) => {
               const active = activeCategory === category;
               return (
@@ -677,7 +626,7 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
                     active
                       ? 'bg-gradient-to-r from-[#333399] to-[#00AD4A] text-white shadow-[0_0_24px_rgba(0,173,74,0.45)]'
                       : 'border border-white/15 bg-white/8 text-indigo-100 hover:border-white/35'
@@ -689,7 +638,7 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex rounded-full border border-white/16 bg-white/8 p-1 backdrop-blur-md">
               <button
                 type="button"
@@ -717,13 +666,13 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
               </button>
             </div>
 
-            <div className="relative flex-1 sm:w-64 sm:flex-initial">
+            <div className="relative flex-1 sm:max-w-xs">
               <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-indigo-300" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search GEN AI, FullStack, CCNA..."
+                placeholder="Search GEN AI, MERN, Java, KMP..."
                 className="w-full rounded-full border border-white/15 bg-white/10 py-2.5 pr-4 pl-10 text-sm text-white placeholder-indigo-200/60 backdrop-blur-md focus:border-[#00AD4A] focus:outline-none"
               />
             </div>
@@ -732,23 +681,23 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
 
         {viewMode === 'grid' ? (
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filteredCourses.map((course, idx) => {
-                const isHighlighted = highlightedNames.has(course.name);
-                const isDimmed = selectedTrackGuide && !isHighlighted;
-                return (
-                  <CinematicCourseCard
-                    key={course.id}
-                    course={course}
-                    index={idx}
-                    isHighlighted={isHighlighted}
-                    isDimmed={isDimmed}
-                    onSelectCourse={onSelectCourse}
-                    onOpenBooking={onOpenBooking}
-                  />
-                );
-              })}
-            </AnimatePresence>
+            {filteredCourses.map((course, idx) => {
+              const isHighlighted = highlightedNames.has(course.name);
+              const isFocusedReturn = focusedCourseId === course.id;
+              const isDimmed = selectedTrackGuide && !isHighlighted;
+              return (
+                <CinematicCourseCard
+                  key={course.id}
+                  course={course}
+                  index={idx}
+                  isHighlighted={isHighlighted}
+                  isFocusedReturn={isFocusedReturn}
+                  isDimmed={isDimmed}
+                  onSelectCourse={onSelectCourse}
+                  onOpenBooking={onOpenBooking}
+                />
+              );
+            })}
           </div>
         ) : (
           <Course3DCoverflow
@@ -771,7 +720,7 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
               }}
               className="mt-4 cursor-pointer rounded-full bg-gradient-to-r from-[#333399] to-[#00AD4A] px-5 py-2 text-sm font-bold text-white"
             >
-              Show All 13 Courses
+              Show All {COURSES.length} Courses
             </button>
           </div>
         )}
@@ -779,7 +728,7 @@ export default function CoursesSection({ onSelectCourse, onOpenBooking }) {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#00AD4A]/40 bg-gradient-to-r from-[#333399]/80 via-[#1C2474]/85 to-[#00AD4A]/40 p-6 text-white backdrop-blur-xl sm:flex-row sm:px-8">
           <div>
             <h3 className="font-display text-xl font-extrabold">
-              Want a Custom Combo (e.g., GEN AI + FullStack or Networking + CCNA)?
+              Want a Custom Combo (e.g., GEN AI + Vibe Coding or Java FullStack + AWS)?
             </h3>
             <p className="mt-1 text-sm text-indigo-100/85">
               Speak directly with our Lifeboat mentors for a personalized offline learning roadmap.

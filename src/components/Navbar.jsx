@@ -12,12 +12,19 @@ const NAV_LINKS = [
 
 export default function Navbar({
   currentPage,
+  activeSection = '#hero',
   onNavigateHomeSection,
   onOpenWorkshops,
   onOpenBooking,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isNavItemActive = (href) => {
+    if (currentPage === 'workshops') return false;
+    if (currentPage === 'course') return href === '#courses';
+    return activeSection === href;
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -70,16 +77,24 @@ export default function Navbar({
         </a>
 
         <nav className="hidden items-center gap-1 rounded-full border border-indigo-100 bg-[#F4F7FF] px-2 py-1.5 lg:flex">
-          {NAV_LINKS.slice(0, 3).map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="rounded-full px-4 py-1.5 text-sm font-bold text-[#1E2258] transition-all hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.slice(0, 3).map((link) => {
+            const active = isNavItemActive(link.href);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition-all ${
+                  active
+                    ? 'bg-gradient-to-r from-[#333399] to-[#00AD4A] text-white shadow'
+                    : 'text-[#1E2258] hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
 
           <button
             type="button"
@@ -96,16 +111,24 @@ export default function Navbar({
             </span>
           </button>
 
-          {NAV_LINKS.slice(3).map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="rounded-full px-4 py-1.5 text-sm font-bold text-[#1E2258] transition-all hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.slice(3).map((link) => {
+            const active = isNavItemActive(link.href);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`rounded-full px-4 py-1.5 text-sm font-bold transition-all ${
+                  active
+                    ? 'bg-gradient-to-r from-[#333399] to-[#00AD4A] text-white shadow'
+                    : 'text-[#1E2258] hover:bg-gradient-to-r hover:from-[#333399] hover:to-[#00AD4A] hover:text-white'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -143,16 +166,24 @@ export default function Navbar({
             className="overflow-hidden border-t border-indigo-100 bg-white lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-4">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className="rounded-xl px-4 py-3 text-base font-bold text-[#1E2258] transition hover:bg-[#F4F7FF] hover:text-[#00AD4A]"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = isNavItemActive(link.href);
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`rounded-xl px-4 py-3 text-base font-bold transition ${
+                      active
+                        ? 'bg-gradient-to-r from-[#333399] to-[#00AD4A] text-white shadow'
+                        : 'text-[#1E2258] hover:bg-[#F4F7FF] hover:text-[#00AD4A]'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => {

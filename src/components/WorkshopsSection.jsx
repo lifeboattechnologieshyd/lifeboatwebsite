@@ -182,7 +182,7 @@ function WorkshopCinemaCard({
           </div>
 
           <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-black/50 px-3 py-1 font-mono text-[11px] font-bold text-[#7CFFB2] backdrop-blur-md">
-            0{index + 1} / 0{total} • {ws.category}
+            {ws.category}
           </span>
         </div>
 
@@ -412,63 +412,54 @@ export default function WorkshopsSection({ onOpenBooking, onOpenWorkshopsPage })
           ))}
         </div>
 
-        {/* Bottom Progress & Navigation Bar */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            {count > 1 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-bold text-[#7CFFB2]">
-                <Mouse className="h-3.5 w-3.5 animate-bounce" />
-                Scroll to explore workshops
-              </span>
-            )}
-            <span className="font-mono text-xs font-bold text-indigo-200">
-              0{Math.min(activeIdx + 1, count)} / 0{count}
+        {/* Bottom Progress & Navigation Bar (only when multiple workshops exist) */}
+        {count > 1 && (
+          <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-bold text-[#7CFFB2]">
+              <Mouse className="h-3.5 w-3.5 animate-bounce" />
+              Scroll to explore workshops
             </span>
+
+            {/* Clickable Dots */}
+            <div className="flex items-center gap-2">
+              {visibleWorkshops.map((ws, idx) => (
+                <button
+                  key={ws.id}
+                  type="button"
+                  aria-label={`Jump to ${ws.title}`}
+                  onClick={() => scrollToCard(idx)}
+                  className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
+                    idx === activeIdx
+                      ? 'w-9 bg-gradient-to-r from-[#00AD4A] to-[#00D2B8]'
+                      : 'w-2.5 bg-white/30 hover:bg-white/60'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Prev / Next Arrows */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous workshop card"
+                disabled={activeIdx <= 0}
+                onClick={() => scrollToCard(activeIdx - 1)}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-[#00AD4A] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next workshop card"
+                disabled={activeIdx >= count - 1}
+                onClick={() => scrollToCard(activeIdx + 1)}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-[#00AD4A] disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
-
-          {count > 1 && (
-            <>
-              {/* Clickable Dots */}
-              <div className="flex items-center gap-2">
-                {visibleWorkshops.map((ws, idx) => (
-                  <button
-                    key={ws.id}
-                    type="button"
-                    aria-label={`Jump to ${ws.title}`}
-                    onClick={() => scrollToCard(idx)}
-                    className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
-                      idx === activeIdx
-                        ? 'w-9 bg-gradient-to-r from-[#00AD4A] to-[#00D2B8]'
-                        : 'w-2.5 bg-white/30 hover:bg-white/60'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              {/* Prev / Next Arrows */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous workshop card"
-                  disabled={activeIdx <= 0}
-                  onClick={() => scrollToCard(activeIdx - 1)}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-[#00AD4A] disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next workshop card"
-                  disabled={activeIdx >= count - 1}
-                  onClick={() => scrollToCard(activeIdx + 1)}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-[#00AD4A] disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
+        )}
       </div>
     </section>
   );

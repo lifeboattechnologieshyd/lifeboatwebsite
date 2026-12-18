@@ -3,8 +3,8 @@ import * as THREE from 'three';
 
 /**
  * CoursesBackground3D
- * Real-time Three.js WebGL cinematic particle wave + floating indigo/emerald
- * light rings rendered behind the 3D course showcase arena.
+ * Viewport-sized Three.js WebGL particle wave + indigo/emerald light rings.
+ * Pauses rendering via IntersectionObserver when scrolled outside #courses.
  */
 export default function CoursesBackground3D() {
   const hostRef = useRef(null);
@@ -15,12 +15,13 @@ export default function CoursesBackground3D() {
     if (!container) return undefined;
 
     let renderer;
-    let rafId;
+    let rafId = null;
+    let isVisible = true;
     const disposables = [];
 
     try {
       const width = container.clientWidth || 1280;
-      const height = container.clientHeight || 900;
+      const height = container.clientHeight || 720;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
@@ -28,16 +29,16 @@ export default function CoursesBackground3D() {
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setSize(width, height);
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      const cols = 54;
-      const rows = 28;
+      const cols = 42;
+      const rows = 22;
       const count = cols * rows;
       const positions = new Float32Array(count * 3);
       const colors = new Float32Array(count * 3);
@@ -94,8 +95,8 @@ export default function CoursesBackground3D() {
             pos.y += ripple * 1.05;
 
             vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-            gl_PointSize = (28.0 + ripple * 26.0) / -mvPosition.z;
-            vAlpha = 0.25 + ripple * 0.55;
+            gl_PointSize = (28.0 + ripple * 24.0) / -mvPosition.z;
+            vAlpha = 0.25 + ripple * 0.52;
             gl_Position = projectionMatrix * mvPosition;
           }
         `,
@@ -115,7 +116,7 @@ export default function CoursesBackground3D() {
       scene.add(points);
       disposables.push(geo, mat);
 
-      const ringGeo1 = new THREE.TorusGeometry(4.2, 0.018, 12, 90);
+      const ringGeo1 = new THREE.TorusGeometry(4.2, 0.018, 10, 72);
       const ringMat1 = new THREE.MeshBasicMaterial({
         color: 0x00ad4a,
         transparent: true,
@@ -125,7 +126,7 @@ export default function CoursesBackground3D() {
       ring1.position.set(-4.5, 1.6, -3);
       scene.add(ring1);
 
-      const ringGeo2 = new THREE.TorusGeometry(3.4, 0.018, 12, 90);
+      const ringGeo2 = new THREE.TorusGeometry(3.4, 0.018, 10, 72);
       const ringMat2 = new THREE.MeshBasicMaterial({
         color: 0x6262ff,
         transparent: true,
@@ -139,6 +140,7 @@ export default function CoursesBackground3D() {
       let mx = 0;
       let my = 0;
       const onPointerMove = (e) => {
+        if (!isVisible) return;
         const rect = container.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -150,7 +152,7 @@ export default function CoursesBackground3D() {
       const ro = new ResizeObserver(() => {
         if (!container) return;
         const w = container.clientWidth || 1280;
-        const h = container.clientHeight || 900;
+        const h = container.clientHeight || 720;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -159,6 +161,10 @@ export default function CoursesBackground3D() {
 
       const clock = new THREE.Clock();
       const renderLoop = () => {
+        if (!isVisible) {
+          rafId = null;
+          return;
+        }
         rafId = requestAnimationFrame(renderLoop);
         const t = clock.getElapsedTime();
         uniforms.uTime.value = t;
@@ -174,10 +180,34 @@ export default function CoursesBackground3D() {
 
         renderer.render(scene, camera);
       };
-      renderLoop();
+
+      const startLoop = () => {
+        if (rafId === null) {
+          clock.getDelta();
+          renderLoop();
+        }
+      };
+
+      const sectionEl = container.closest('#courses') || container;
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isVisible = Boolean(entry?.isIntersecting);
+          if (isVisible) {
+            startLoop();
+          } else if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+      io.observe(sectionEl);
+      startLoop();
 
       return () => {
-        cancelAnimationFrame(rafId);
+        io.disconnect();
+        if (rafId !== null) cancelAnimationFrame(rafId);
         ro.disconnect();
         window.removeEventListener('pointermove', onPointerMove);
         disposables.forEach((d) => d.dispose && d.dispose());
@@ -195,7 +225,7 @@ export default function CoursesBackground3D() {
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-85"
+      className="pointer-events-none h-full w-full opacity-85"
     />
   );
 }

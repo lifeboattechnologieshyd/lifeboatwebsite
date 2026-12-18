@@ -10,40 +10,13 @@ import {
   ChevronDown,
   Sparkles,
   Briefcase,
-  Layers,
   Send,
   ArrowRight,
   Terminal,
-  Cloud,
-  Smartphone,
-  Tablet,
-  Globe,
-  GitBranch,
-  Network,
-  Cpu,
-  Server,
-  Router,
-  Brain,
-  Code2,
   BookOpen,
 } from 'lucide-react';
 import { COURSES, APP_LINKS } from '../data/instituteData.jsx';
-
-const COURSE_ICONS = {
-  'gen-ai': Brain,
-  fullstack: Code2,
-  python: Terminal,
-  aws: Cloud,
-  ios: Tablet,
-  android: Smartphone,
-  flutter: Layers,
-  web: Globe,
-  devops: GitBranch,
-  networking: Network,
-  hardware: Cpu,
-  'windows-server': Server,
-  ccna: Router,
-};
+import { COURSE_ICONS } from '../data/courseIcons.jsx';
 
 export default function CourseDetailPage({
   course,
@@ -607,7 +580,7 @@ export default function CourseDetailPage({
               onClick={onBackCourses}
               className="cursor-pointer text-xs font-extrabold text-[#333399] underline hover:text-[#00AD4A]"
             >
-              View All 13 Courses →
+              View All {COURSES.length} Courses →
             </button>
           </div>
 
@@ -669,7 +642,7 @@ export default function CourseDetailPage({
               onClick={onBackCourses}
               className="cursor-pointer rounded-full bg-white/10 px-4 py-2 hover:bg-white/20"
             >
-              All 13 Courses
+              All {COURSES.length} Courses
             </button>
             {onOpenWorkshops && (
               <button

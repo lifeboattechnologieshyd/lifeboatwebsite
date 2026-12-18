@@ -212,7 +212,7 @@ export default function RecordedAppSection({ onOpenBooking }) {
               <span className="text-[#00AD4A]">We&apos;re Here to Help.</span>
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Need help picking between GEN AI, FullStack Development, AWS, or Cisco CCNA? Reach
+              Need help picking between GEN AI, MERN Stack, Python FullStack, or AWS? Reach
               our student support desk for syllabus walkthroughs, batch timings, or workshop passes.
             </p>
             <button
